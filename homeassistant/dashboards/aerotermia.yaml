@@ -1,0 +1,1138 @@
+# Panel Aerotermia Midea R290 · pégalo en: Panel > editar > ⋮ > Editor de configuración en bruto
+# Requiere: mini-graph-card (HACS)
+views:
+- title: Resumen
+  path: resumen
+  icon: mdi:heat-pump
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Estado
+      heading_style: title
+      icon: mdi:heat-pump-outline
+      badges:
+      - type: entity
+        entity: sensor.aerotermia_servicio_en_curso
+      - type: entity
+        entity: sensor.aerotermia_t4_exterior
+    - type: tile
+      entity: sensor.aerotermia_servicio_en_curso
+      name: Servicio
+      icon: mdi:water-boiler
+      color: cyan
+    - type: tile
+      entity: sensor.aerotermia_modo_actual
+      name: Modo configurado
+      icon: mdi:tune-variant
+      color: indigo
+    - type: conditional
+      conditions:
+      - condition: numeric_state
+        entity: sensor.aerotermia_frecuencia_compresor
+        above: 0
+      card:
+        type: gauge
+        entity: sensor.aerotermia_potencia_termica_total
+        name: Potencia térmica
+        unit: kW
+        min: 0
+        max: 16
+        needle: true
+        severity:
+          green: 0
+          yellow: 12
+          red: 15
+    - type: conditional
+      conditions:
+      - condition: numeric_state
+        entity: sensor.aerotermia_frecuencia_compresor
+        below: 1
+      card:
+        type: tile
+        entity: sensor.aerotermia_potencia_termica_total
+        name: Potencia térmica
+        icon: mdi:lightning-bolt-outline
+        color: grey
+        hide_state: true
+    - type: conditional
+      conditions:
+      - condition: numeric_state
+        entity: sensor.aerotermia_frecuencia_compresor
+        above: 0
+      - condition: not
+        conditions:
+        - condition: state
+          entity: sensor.aerotermia_cop_instantaneo_real
+          state:
+          - unknown
+          - unavailable
+      card:
+        type: gauge
+        entity: sensor.aerotermia_cop_instantaneo_real
+        name: COP ahora
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+    - type: conditional
+      conditions:
+      - condition: or
+        conditions:
+        - condition: numeric_state
+          entity: sensor.aerotermia_frecuencia_compresor
+          below: 1
+        - condition: state
+          entity: sensor.aerotermia_cop_instantaneo_real
+          state:
+          - unknown
+          - unavailable
+      card:
+        type: tile
+        entity: sensor.aerotermia_cop_instantaneo_real
+        name: COP ahora
+        icon: mdi:chart-donut
+        color: grey
+        hide_state: false
+    - type: tile
+      entity: sensor.aerotermia_frecuencia_compresor
+      name: Compresor
+      icon: mdi:sine-wave
+      color: orange
+    - type: tile
+      entity: sensor.aerotermia_corriente_odu
+      name: Corriente ODU
+      icon: mdi:current-ac
+    - type: tile
+      entity: sensor.aerotermia_velocidad_ventilador
+      name: Ventilador
+      icon: mdi:fan
+  - type: grid
+    cards:
+    - type: heading
+      heading: Agua caliente sanitaria
+      heading_style: title
+      icon: mdi:water-thermometer
+    - type: gauge
+      entity: sensor.aerotermia_t5_deposito_acs
+      name: Depósito ACS
+      unit: °C
+      min: 10
+      max: 70
+      needle: true
+      segments:
+      - from: 10
+        color: '#4a90d9'
+      - from: 40
+        color: '#4c9a52'
+      - from: 55
+        color: '#e0a030'
+    - type: tile
+      entity: number.aerotermia_consigna_t5s_acs
+      name: Consigna ACS
+      icon: mdi:thermostat-box
+      features:
+      - type: numeric-input
+        style: slider
+    - type: tile
+      entity: switch.aerotermia_acs
+      name: Producción ACS
+      icon: mdi:water-boiler
+      features:
+      - type: toggle
+    - type: tile
+      entity: select.aerotermia_forzar_acs
+      name: Forzar ACS
+      icon: mdi:water-boiler-alert
+      features:
+      - type: select-options
+    - type: custom:mini-graph-card
+      name: Depósito ACS · 24 h
+      entities:
+      - entity: sensor.aerotermia_t5_deposito_acs
+        name: T5
+        color: '#4a90d9'
+      - entity: number.aerotermia_consigna_t5s_acs
+        name: Consigna
+        color: '#888888'
+        show_line: true
+        show_points: false
+      hours_to_show: 24
+      points_per_hour: 4
+      line_width: 2
+      smoothing: true
+      show:
+        fill: fade
+        extrema: true
+        average: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: Circuito hidráulico
+      heading_style: title
+      icon: mdi:pipe
+    - type: custom:mini-graph-card
+      name: Impulsión / retorno
+      entities:
+      - entity: sensor.aerotermia_tw_out_salida_phe
+        name: Tw_out
+        color: '#d64545'
+      - entity: sensor.aerotermia_tw_in_entrada_phe
+        name: Tw_in
+        color: '#4a90d9'
+      - entity: sensor.aerotermia_delta_t_phe
+        name: ΔT
+        color: '#e0a030'
+        y_axis: secondary
+      hours_to_show: 12
+      points_per_hour: 6
+      line_width: 2
+      smoothing: true
+      show:
+        fill: false
+        extrema: true
+    - type: tile
+      entity: sensor.aerotermia_delta_t_phe
+      name: ΔT intercambiador
+      icon: mdi:delta
+      color: amber
+    - type: tile
+      entity: sensor.aerotermia_t1_impulsion_total
+      name: T1 impulsión total
+      icon: mdi:thermometer-water
+    - type: tile
+      entity: sensor.aerotermia_tbt1_deposito_inercia_sup
+      name: Inercia superior
+      icon: mdi:storage-tank
+    - type: tile
+      entity: input_number.aerotermia_tbt1_minima_bomba
+      name: Corte bomba radiadores (Tbt1 <)
+      icon: mdi:thermometer-chevron-down
+      color: blue
+      features:
+      - type: numeric-input
+        style: slider
+    - type: tile
+      entity: input_number.aerotermia_tbt1_histeresis_bomba
+      name: Histéresis rearme
+      icon: mdi:arrow-expand-vertical
+      features:
+      - type: numeric-input
+        style: slider
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: sensor.aerotermia_tbt2_deposito_inercia_inf
+        state_not:
+        - unknown
+        - unavailable
+      card:
+        type: tile
+        entity: sensor.aerotermia_tbt2_deposito_inercia_inf
+        name: Inercia inferior
+        icon: mdi:storage-tank-outline
+    - type: tile
+      entity: binary_sensor.aerotermia_bomba_interna_pump_i
+      name: Bomba interna
+      icon: mdi:pump
+    - type: tile
+      entity: sensor.aerotermia_pump_i_pwm
+      name: PWM bomba
+      icon: mdi:speedometer
+- title: Circuitos
+  path: circuitos
+  icon: mdi:home-thermometer
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Circuitos de la bomba de calor
+      heading_style: title
+      icon: mdi:pipe-valve
+    - type: grid
+      columns: 2
+      square: false
+      cards:
+      - type: tile
+        entity: switch.aerotermia_zona_1_agua
+        name: Zona 1
+        icon: mdi:radiator
+        features:
+        - type: toggle
+      - type: tile
+        entity: switch.aerotermia_zona_2_agua
+        name: Zona 2
+        icon: mdi:radiator
+        features:
+        - type: toggle
+    - type: tile
+      entity: switch.aerotermia_zonas_1_y_2_temperatura_ambiente
+      name: Control por temperatura ambiente
+      icon: mdi:home-thermometer
+      features:
+      - type: toggle
+    - type: grid
+      columns: 2
+      square: false
+      cards:
+      - type: tile
+        entity: number.aerotermia_consigna_t1s_zona_1
+        name: Consigna T1s Z1
+        icon: mdi:thermostat
+        features:
+        - type: numeric-input
+          style: slider
+      - type: tile
+        entity: number.aerotermia_consigna_t1s_zona_2
+        name: Consigna T1s Z2
+        icon: mdi:thermostat
+        features:
+        - type: numeric-input
+          style: slider
+      - type: tile
+        entity: select.aerotermia_curva_climatica_zona_1
+        name: Curva climática Z1
+        icon: mdi:chart-bell-curve
+      - type: tile
+        entity: select.aerotermia_curva_climatica_zona_2
+        name: Curva climática Z2
+        icon: mdi:chart-bell-curve
+      - type: tile
+        entity: number.aerotermia_consigna_tas_ambiente
+        name: Consigna Tas
+        icon: mdi:home-thermometer-outline
+        features:
+        - type: numeric-input
+          style: slider
+      - type: tile
+        entity: sensor.aerotermia_ta_ambiente_interior
+        name: Ta interior (sonda bomba)
+        icon: mdi:home-thermometer-outline
+    - type: tile
+      entity: sensor.aerotermia_tw2_zona_2
+      name: Tw2 · agua zona 2
+      icon: mdi:water-thermometer
+- title: Rendimiento
+  path: rendimiento
+  icon: mdi:chart-line
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Balance ACS (acumulado)
+      heading_style: title
+      icon: mdi:water-boiler
+    - type: horizontal-stack
+      cards:
+      - type: gauge
+        entity: sensor.aerotermia_cop_acs_acumulado
+        name: COP ACS
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+      - type: gauge
+        entity: sensor.aerotermia_cop_acs_instantaneo
+        name: COP ACS ahora
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+    - type: entities
+      title: Energía ACS
+      entities:
+      - entity: sensor.aerotermia_energia_acs_acumulada
+        name: Térmica entregada
+        icon: mdi:fire
+      - entity: sensor.aerotermia_energia_renovable_acs_acumulada
+        name: Captada del aire
+        icon: mdi:weather-windy
+      - entity: sensor.aerotermia_consumo_electrico_acs_acumulado
+        name: Eléctrica consumida
+        icon: mdi:flash
+      - entity: sensor.aerotermia_potencia_renovable_acs_instantanea
+        name: Renovable ahora
+        icon: mdi:weather-windy
+      - type: divider
+      - entity: sensor.aerotermia_cop_acs_acumulado
+        name: COP medio
+        icon: mdi:chart-donut
+    - type: custom:mini-graph-card
+      name: Potencia ACS · térmica vs eléctrica
+      entities:
+      - entity: sensor.aerotermia_potencia_acs_instantanea
+        name: Térmica
+        color: '#d64545'
+      - entity: sensor.aerotermia_consumo_electrico_acs_instantaneo
+        name: Eléctrica
+        color: '#4a90d9'
+      hours_to_show: 24
+      points_per_hour: 6
+      line_width: 2
+      smoothing: true
+      show:
+        fill: fade
+        average: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: Balance calefacción (acumulado)
+      heading_style: title
+      icon: mdi:radiator
+    - type: horizontal-stack
+      cards:
+      - type: gauge
+        entity: sensor.aerotermia_scop_calefaccion_acumulado
+        name: SCOP
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+      - type: gauge
+        entity: sensor.aerotermia_cop_calefaccion_instantaneo
+        name: COP calefacción ahora
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+    - type: entities
+      title: Energía calefacción
+      entities:
+      - entity: sensor.aerotermia_energia_calefaccion_acumulada
+        name: Térmica entregada
+        icon: mdi:fire
+      - entity: sensor.aerotermia_energia_renovable_calefaccion_acumulada
+        name: Captada del aire
+        icon: mdi:weather-windy
+      - entity: sensor.aerotermia_consumo_electrico_calefaccion_acumulado
+        name: Eléctrica consumida
+        icon: mdi:flash
+      - entity: sensor.aerotermia_potencia_renovable_calefaccion
+        name: Renovable ahora
+        icon: mdi:weather-windy
+      - type: divider
+      - entity: sensor.aerotermia_scop_calefaccion_acumulado
+        name: SCOP estacional
+        icon: mdi:chart-donut
+    - type: custom:mini-graph-card
+      name: COP vs temperatura exterior
+      entities:
+      - entity: sensor.aerotermia_cop_instantaneo_real
+        name: COP
+        color: '#4c9a52'
+      - entity: sensor.aerotermia_t4_exterior
+        name: T4 exterior
+        color: '#888888'
+        y_axis: secondary
+      hours_to_show: 72
+      points_per_hour: 2
+      line_width: 2
+      smoothing: true
+      show:
+        fill: false
+        extrema: true
+    - type: custom:mini-graph-card
+      name: Potencia calefacción · térmica vs eléctrica
+      entities:
+      - entity: sensor.aerotermia_potencia_calorifica_instantanea
+        name: Térmica
+        color: '#d64545'
+      - entity: sensor.aerotermia_consumo_electrico_calefaccion_instantaneo
+        name: Eléctrica
+        color: '#4a90d9'
+      hours_to_show: 24
+      points_per_hour: 6
+      line_width: 2
+      smoothing: true
+      show:
+        fill: fade
+        average: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: Balance refrigeración (acumulado)
+      heading_style: title
+      icon: mdi:snowflake
+    - type: horizontal-stack
+      cards:
+      - type: gauge
+        entity: sensor.aerotermia_eer_refrigeracion_acumulado
+        name: EER
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+      - type: gauge
+        entity: sensor.aerotermia_eer_instantaneo
+        name: EER ahora
+        min: 0
+        max: 6
+        needle: true
+        segments:
+        - from: 0
+          color: '#d64545'
+        - from: 2
+          color: '#e0a030'
+        - from: 3
+          color: '#4c9a52'
+        - from: 4.5
+          color: '#2f7d5c'
+    - type: entities
+      title: Energía refrigeración
+      entities:
+      - entity: sensor.aerotermia_energia_refrigeracion_acumulada
+        name: Frigorífica entregada
+        icon: mdi:snowflake
+      - entity: sensor.aerotermia_energia_renovable_refrigeracion_acumulada
+        name: Captada del aire
+        icon: mdi:weather-windy
+      - entity: sensor.aerotermia_consumo_electrico_refrigeracion_acumulado
+        name: Eléctrica consumida
+        icon: mdi:flash
+      - entity: sensor.aerotermia_potencia_renovable_refrigeracion
+        name: Renovable ahora
+        icon: mdi:weather-windy
+      - type: divider
+      - entity: sensor.aerotermia_eer_refrigeracion_acumulado
+        name: EER medio
+        icon: mdi:chart-donut
+    - type: custom:mini-graph-card
+      name: Potencia refrigeración · frigorífica vs eléctrica
+      entities:
+      - entity: sensor.aerotermia_potencia_frigorifica_instantanea
+        name: Frigorífica
+        color: '#4a90d9'
+      - entity: sensor.aerotermia_consumo_electrico_refrigeracion_instantaneo
+        name: Eléctrica
+        color: '#d64545'
+      hours_to_show: 24
+      points_per_hour: 6
+      line_width: 2
+      smoothing: true
+      show:
+        fill: fade
+        average: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: Consumo por periodo
+      heading_style: title
+      icon: mdi:calendar-clock
+    - type: statistic
+      entity: sensor.aerotermia_consumo_electrico_acs_acumulado
+      name: Eléctrico ACS · este mes
+      period:
+        calendar:
+          period: month
+      stat_type: change
+    - type: statistic
+      entity: sensor.aerotermia_energia_acs_acumulada
+      name: Térmico ACS · este mes
+      period:
+        calendar:
+          period: month
+      stat_type: change
+    - type: statistic
+      entity: sensor.aerotermia_consumo_electrico_calefaccion_acumulado
+      name: Eléctrico calefacción · este mes
+      period:
+        calendar:
+          period: month
+      stat_type: change
+    - type: tile
+      entity: sensor.aerotermia_horas_compresor
+      name: Horas de compresor
+      icon: mdi:timer-cog-outline
+- title: Frigorífico
+  path: frigorifico
+  icon: mdi:snowflake-thermometer
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Presiones
+      heading_style: title
+      icon: mdi:gauge
+    - type: horizontal-stack
+      cards:
+      - type: gauge
+        entity: sensor.aerotermia_p1_alta_presion
+        name: Alta
+        unit: kPa
+        min: 0
+        max: 3200
+        needle: true
+        severity:
+          green: 0
+          yellow: 2400
+          red: 2900
+      - type: gauge
+        entity: sensor.aerotermia_p2_baja_presion
+        name: Baja
+        unit: kPa
+        min: 0
+        max: 1600
+        needle: true
+        severity:
+          red: 0
+          yellow: 250
+          green: 400
+    - type: custom:mini-graph-card
+      name: Presiones · 12 h
+      entities:
+      - entity: sensor.aerotermia_p1_alta_presion
+        name: P1 alta
+        color: '#d64545'
+      - entity: sensor.aerotermia_p2_baja_presion
+        name: P2 baja
+        color: '#4a90d9'
+      hours_to_show: 12
+      points_per_hour: 6
+      line_width: 2
+      show:
+        fill: false
+        extrema: true
+  - type: grid
+    cards:
+    - type: heading
+      heading: Temperaturas del ciclo
+      heading_style: title
+      icon: mdi:thermometer-lines
+    - type: custom:mini-graph-card
+      name: Compresor
+      entities:
+      - entity: sensor.aerotermia_tp_descarga_compresor
+        name: Tp descarga
+        color: '#d64545'
+      - entity: sensor.aerotermia_th_aspiracion_compresor
+        name: Th aspiración
+        color: '#4a90d9'
+      hours_to_show: 12
+      points_per_hour: 6
+      line_width: 2
+      show:
+        fill: false
+        extrema: true
+    - type: tile
+      entity: sensor.aerotermia_t3_condensador
+      name: T3 condensador
+      icon: mdi:coolant-temperature
+    - type: tile
+      entity: sensor.aerotermia_t2_liquido_refrigerante
+      name: T2 líquido
+      icon: mdi:water
+    - type: tile
+      entity: sensor.aerotermia_t2b_gas_refrigerante
+      name: T2B gas
+      icon: mdi:cloud
+    - type: tile
+      entity: sensor.aerotermia_tl_tuberia_refrigerante_odu
+      name: TL tubería ODU
+      icon: mdi:pipe-valve
+  - type: grid
+    cards:
+    - type: heading
+      heading: Actuadores
+      heading_style: title
+      icon: mdi:valve
+    - type: tile
+      entity: sensor.aerotermia_apertura_exv1
+      name: Válvula expansión EXV1
+      icon: mdi:valve-open
+    - type: custom:mini-graph-card
+      name: EXV1 vs frecuencia
+      entities:
+      - entity: sensor.aerotermia_apertura_exv1
+        name: EXV1
+        color: '#7a5fbf'
+      - entity: sensor.aerotermia_frecuencia_compresor
+        name: Frecuencia
+        color: '#e0a030'
+        y_axis: secondary
+      hours_to_show: 12
+      points_per_hour: 6
+      line_width: 2
+      show:
+        fill: false
+    - type: tile
+      entity: sensor.aerotermia_tension_odu
+      name: Tensión ODU
+      icon: mdi:sine-wave
+    - type: tile
+      entity: sensor.aerotermia_carga_load_output
+      name: Carga (load output)
+      icon: mdi:gauge-full
+- title: Diagnóstico
+  path: diagnostico
+  icon: mdi:stethoscope
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Bloque temporal (búsqueda de caudal)
+      heading_style: title
+      icon: mdi:flask-outline
+    - type: markdown
+      content: 'Registros 130-145 sin identificar todavía. Arranca calefacción o ACS, espera a que Pump_i esté en marcha y busca el valor entre 150-250 (=1,50-2,50 m³/h): ese es el caudal. Los T1s calculados
+        por curva deberían salir 30-55.'
+    - type: entities
+      title: DIAG 130-145
+      entities:
+      - entity: sensor.aerotermia_diag_reg_130
+        name: Reg 130
+      - entity: sensor.aerotermia_diag_reg_131
+        name: Reg 131
+      - entity: sensor.aerotermia_diag_reg_132
+        name: Reg 132
+      - entity: sensor.aerotermia_diag_reg_133
+        name: Reg 133
+      - entity: sensor.aerotermia_diag_reg_134
+        name: Reg 134
+      - entity: sensor.aerotermia_diag_reg_135
+        name: Reg 135
+      - entity: sensor.aerotermia_diag_reg_136
+        name: Reg 136
+      - entity: sensor.aerotermia_diag_reg_137
+        name: Reg 137
+      - entity: sensor.aerotermia_diag_reg_138
+        name: Reg 138
+      - entity: sensor.aerotermia_diag_reg_139
+        name: Reg 139
+      - entity: sensor.aerotermia_diag_reg_140
+        name: Reg 140
+      - entity: sensor.aerotermia_diag_reg_141
+        name: Reg 141
+      - entity: sensor.aerotermia_diag_reg_142
+        name: Reg 142
+      - entity: sensor.aerotermia_diag_reg_143
+        name: Reg 143
+      - entity: sensor.aerotermia_diag_reg_144
+        name: Reg 144
+      - entity: sensor.aerotermia_diag_reg_145
+        name: Reg 145
+  - type: grid
+    cards:
+    - type: heading
+      heading: Alarmas
+      heading_style: title
+      icon: mdi:alert-circle-outline
+    - type: entities
+      title: Estado de fallo
+      state_color: true
+      entities:
+      - entity: binary_sensor.aerotermia_alarma
+        name: Alarma
+      - entity: sensor.aerotermia_descripcion_error
+        name: Descripción del error
+      - entity: sensor.aerotermia_codigo_de_error
+        name: Código de error (tabla 1, nº)
+      - entity: sensor.aerotermia_codigo_extendido_decodificado
+        name: Código extendido decodificado
+      - entity: sensor.aerotermia_codigo_de_error_extendido
+        name: Código extendido (tabla 2, nº)
+    - type: conditional
+      conditions:
+      - condition: state
+        entity: binary_sensor.aerotermia_alarma
+        state: 'on'
+      card:
+        type: markdown
+        content: |-
+          ## Alarma activa
+
+          Consulta el código de la tabla de errores 1 combinándolo con el registro 188 (tabla 2).
+  - type: grid
+    cards:
+    - type: heading
+      heading: Salidas y bombas
+      heading_style: title
+      icon: mdi:electric-switch
+    - type: entities
+      title: Bombas y válvulas
+      state_color: true
+      entities:
+      - entity: binary_sensor.aerotermia_bomba_interna_pump_i
+        name: Pump_i · interna
+      - entity: binary_sensor.aerotermia_bomba_externa_pump_o
+        name: Pump_o · externa
+      - entity: binary_sensor.aerotermia_bomba_recirculacion_acs_pump_d
+        name: Pump_d · recirculación ACS
+      - entity: binary_sensor.aerotermia_bomba_zona_2_pump_c
+        name: Pump_c · zona 2
+      - type: divider
+      - entity: binary_sensor.aerotermia_sv1_valvula_3_vias
+        name: SV1 · válvula 3 vías
+      - entity: binary_sensor.aerotermia_sv2
+        name: SV2
+    - type: entities
+      title: Resistencias de apoyo
+      state_color: true
+      entities:
+      - entity: binary_sensor.aerotermia_ibh1_resistencia_circuito
+        name: IBH1
+      - entity: binary_sensor.aerotermia_ibh2_resistencia_circuito
+        name: IBH2
+      - entity: binary_sensor.aerotermia_tbh_resistencia_acs
+        name: TBH · ACS
+      - entity: binary_sensor.aerotermia_ibh_habilitado
+        name: IBH habilitado
+      - entity: binary_sensor.aerotermia_tbh_habilitado
+        name: TBH habilitado
+      - type: divider
+      - entity: select.aerotermia_forzar_ibh
+        name: Forzar IBH
+      - entity: select.aerotermia_forzar_tbh
+        name: Forzar TBH
+    - type: entities
+      title: Modos especiales
+      state_color: true
+      entities:
+      - entity: binary_sensor.aerotermia_desescarche_sin_verificar
+        name: Desescarche (bit sin verificar)
+      - entity: binary_sensor.aerotermia_desinfeccion_en_curso
+        name: Desinfección legionela
+      - entity: binary_sensor.aerotermia_operacion_acs
+        name: Operación ACS
+      - entity: binary_sensor.aerotermia_operacion_calefaccion
+        name: Operación calefacción
+      - entity: binary_sensor.aerotermia_operacion_refrigeracion
+        name: Operación refrigeración
+  - type: grid
+    cards:
+    - type: heading
+      heading: Configuración de la unidad
+      heading_style: title
+      icon: mdi:cog-outline
+    - type: entities
+      title: Identificación y protocolo
+      entities:
+      - entity: sensor.aerotermia_capacidad_unidad
+        name: Capacidad nominal
+      - entity: sensor.aerotermia_submodelo_hidraulico
+        name: Submodelo hidráulico
+      - entity: sensor.aerotermia_version_protocolo_modbus
+        name: Versión protocolo
+      - entity: sensor.aerotermia_status_bit_2_reg_189
+        name: Status bit 2 (reg 189)
+      - entity: binary_sensor.aerotermia_contabilidad_energetica_habilitada
+        name: Contabilidad energética
+      - entity: sensor.aerotermia_limite_superior_tas
+        name: Límite superior Tas
+      - entity: sensor.aerotermia_limite_inferior_tas
+        name: Límite inferior Tas
+      - type: divider
+      - entity: sensor.aerotermia_limite_superior_t5s_acs
+        name: Límite superior T5s
+      - entity: sensor.aerotermia_limite_inferior_t5s_acs
+        name: Límite inferior T5s
+      - type: divider
+      - entity: sensor.aerotermia_limite_superior_t1s_calefaccion
+        name: Límite superior T1s calefacción (Z1/Z2)
+      - entity: sensor.aerotermia_limite_inferior_t1s_calefaccion
+        name: Límite inferior T1s calefacción (Z1/Z2)
+      - entity: sensor.aerotermia_limite_superior_t1s_refrigeracion
+        name: Límite superior T1s refrigeración (Z1/Z2)
+      - entity: sensor.aerotermia_limite_inferior_t1s_refrigeracion
+        name: Límite inferior T1s refrigeración (Z1/Z2)
+      - entity: update.aerotermia_firmware
+        name: Firmware
+    - type: entities
+      title: Registros crudos
+      entities:
+      - entity: sensor.aerotermia_status_bit_1_reg_128
+        name: Status bit 1 (reg 128)
+      - entity: sensor.aerotermia_status_bit_3_reg_198
+        name: Status bit 3 (reg 198)
+      - entity: sensor.aerotermia_function_setting_reg_5
+        name: Function setting (reg 5)
+      - entity: sensor.aerotermia_modo_bomba_de_calor_raw
+        name: Modo bomba calor (reg 199)
+      - entity: sensor.aerotermia_modo_actual_raw
+        name: Modo actual (reg 101)
+      - entity: sensor.aerotermia_limite_superior_t1s_calefaccion_raw
+        name: Límite superior T1s calefacción (raw)
+      - entity: sensor.aerotermia_limite_inferior_t1s_calefaccion_raw
+        name: Límite inferior T1s calefacción (raw)
+      - entity: sensor.aerotermia_limite_superior_t1s_refrigeracion_raw
+        name: Límite superior T1s refrigeración (raw)
+      - entity: sensor.aerotermia_limite_inferior_t1s_refrigeracion_raw
+        name: Límite inferior T1s refrigeración (raw)
+    - type: entities
+      title: Control
+      entities:
+      - entity: select.aerotermia_modo_de_funcionamiento
+        name: Modo
+      - entity: select.aerotermia_nivel_modo_silencioso
+        name: Nivel silencioso
+      - entity: select.aerotermia_curva_climatica_zona_1
+        name: Curva climática Z1
+      - type: divider
+      - entity: switch.aerotermia_zona_1_agua
+        name: Zona 1
+      - entity: switch.aerotermia_zonas_1_y_2_temperatura_ambiente
+        name: Zonas por temp. ambiente
+      - entity: number.aerotermia_consigna_t1s_zona_1
+        name: Consigna T1s Z1
+      - entity: number.aerotermia_consigna_tas_ambiente
+        name: Consigna Tas
+  - title: Historial
+    cards:
+    - title: Historial
+      type: history-graph
+      hours_to_show: 1
+      entities:
+      - sensor.aerotermia_cop_calefaccion_instantaneo
+      - sensor.aerotermia_t4_exterior
+      - sensor.aerotermia_potencia_termica_total
+      - sensor.aerotermia_corriente_odu
+      - sensor.aerotermia_frecuencia_compresor
+      - sensor.aerotermia_t1_impulsion_total
+      - sensor.aerotermia_tbt1_deposito_inercia_sup
+      - sensor.aerotermia_tw_in_entrada_phe
+      - sensor.aerotermia_tw_out_salida_phe
+      - sensor.aerotermia_servicio_en_curso
+- title: Configuración avanzada
+  path: config-avanzada
+  icon: mdi:tune-variant
+  type: sections
+  max_columns: 3
+  sections:
+  - type: grid
+    cards:
+    - type: heading
+      heading: Generales
+      heading_style: title
+      icon: mdi:cog-outline
+    - type: tile
+      entity: number.aerotermia_duracion_bomba_pump_d
+      name: Duración bomba Pump_D
+      icon: mdi:pump
+      features:
+      - type: numeric-input
+        style: slider
+    - type: tile
+      entity: sensor.aerotermia_tipo_de_emision_zona_1
+      name: Tipo de emisión Z1
+      icon: mdi:radiator
+    - type: tile
+      entity: sensor.aerotermia_precio_del_gas
+      name: Precio del gas
+      icon: mdi:fire
+    - type: tile
+      entity: sensor.aerotermia_precio_de_la_electricidad
+      name: Precio de la electricidad
+      icon: mdi:flash
+  - type: grid
+    cards:
+    - type: heading
+      heading: ACS / TBH
+      heading_style: title
+      icon: mdi:water-boiler
+    - type: entities
+      title: Parámetros ACS y resistencia TBH
+      entities:
+      - entity: sensor.aerotermia_dt5_on_histeresis_acs
+        name: dT5_On (histéresis ACS)
+      - entity: sensor.aerotermia_dt1s5
+        name: dT1S5
+      - entity: sensor.aerotermia_t4_dhw_max
+        name: T4 DHW máx
+      - entity: sensor.aerotermia_t4_dhw_min
+        name: T4 DHW mín
+      - entity: sensor.aerotermia_retardo_tbh
+        name: Retardo TBH
+      - entity: sensor.aerotermia_dt5_apagado_tbh
+        name: dT5 apagado TBH
+      - entity: sensor.aerotermia_t4_encendido_tbh
+        name: T4 encendido TBH
+      - type: divider
+      - entity: sensor.aerotermia_t5s_desinfeccion
+        name: T5s desinfección
+      - entity: sensor.aerotermia_duracion_maxima_desinfeccion
+        name: Duración máxima
+      - entity: sensor.aerotermia_duracion_a_alta_temp_desinfeccion
+        name: Duración a alta temp.
+  - type: grid
+    cards:
+    - type: heading
+      heading: Curva climática Zona 1 · Frío
+      heading_style: title
+      icon: mdi:snowflake-variant
+    - type: entities
+      title: Puntos de curva (confianza alta)
+      entities:
+      - entity: sensor.aerotermia_dt1_curva_frio_z1
+        name: dT1
+      - entity: sensor.aerotermia_dt_curva_frio_z1
+        name: dT
+      - entity: sensor.aerotermia_t4_max_curva_frio
+        name: T4 máx
+      - entity: sensor.aerotermia_t4_min_curva_frio
+        name: T4 mín
+    - type: entities
+      title: Puntos personalizados (probable, verificar)
+      entities:
+      - entity: sensor.aerotermia_curva_frio_z1_t1setc1_probable_verificar
+        name: T1SetC1
+      - entity: sensor.aerotermia_curva_frio_z1_t1setc2_probable_verificar
+        name: T1SetC2
+      - entity: sensor.aerotermia_curva_frio_z1_t4c1_probable_verificar
+        name: T4C1
+      - entity: sensor.aerotermia_curva_frio_z1_t4c2_probable_verificar
+        name: T4C2
+  - type: grid
+    cards:
+    - type: heading
+      heading: Curva climática Zona 1 · Calor
+      heading_style: title
+      icon: mdi:radiator
+    - type: entities
+      title: Puntos de curva (confianza alta)
+      entities:
+      - entity: sensor.aerotermia_dt1_curva_calor_z1
+        name: dT1
+      - entity: sensor.aerotermia_dt_curva_calor_z1
+        name: dT
+      - entity: sensor.aerotermia_t4_max_curva_calor
+        name: T4 máx
+      - entity: sensor.aerotermia_t4_min_curva_calor
+        name: T4 mín
+      - entity: sensor.aerotermia_t1s_precalentamiento_suelo_probable_verificar
+        name: T1s precalentamiento suelo
+    - type: entities
+      title: Puntos personalizados (probable, verificar)
+      entities:
+      - entity: sensor.aerotermia_curva_calor_z1_t1seth1_probable_verificar
+        name: T1SetH1
+      - entity: sensor.aerotermia_curva_calor_z1_t1seth2_probable_verificar
+        name: T1SetH2
+      - entity: sensor.aerotermia_curva_calor_z1_t4h1_probable_verificar
+        name: T4H1
+      - entity: sensor.aerotermia_curva_calor_z1_t4h2_probable_verificar
+        name: T4H2
+      - entity: sensor.aerotermia_retardo_bomba_probable_t_delay_pump_verificar
+        name: Retardo bomba
+  - type: grid
+    cards:
+    - type: heading
+      heading: AHS / IBH (apoyo)
+      heading_style: title
+      icon: mdi:heating-coil
+    - type: entities
+      title: Parámetros IBH y AHS (confianza alta)
+      entities:
+      - entity: sensor.aerotermia_t4_encendido_ibh
+        name: T4 encendido IBH
+      - entity: sensor.aerotermia_dt1_encendido_ibh
+        name: dT1 encendido IBH
+      - entity: sensor.aerotermia_retardo_ibh
+        name: Retardo IBH
+      - entity: sensor.aerotermia_t4_encendido_ahs
+        name: T4 encendido AHS
+    - type: entities
+      title: Potencias (probable, verificar)
+      entities:
+      - entity: sensor.aerotermia_potencia_ibh1_probable_verificar
+        name: Potencia IBH1
+      - entity: sensor.aerotermia_potencia_ibh2_probable_verificar
+        name: Potencia IBH2
+      - entity: sensor.aerotermia_potencia_tbh_probable_verificar
+        name: Potencia TBH
+      - type: divider
+      - entity: sensor.aerotermia_dt1_encendido_ahs_probable_verificar
+        name: dT1 encendido AHS
+      - entity: sensor.aerotermia_retardo_ahs_probable_verificar
+        name: Retardo AHS
+      - entity: sensor.aerotermia_duracion_max_calentamiento_acs_con_bomba_probable_verificar
+        name: Duración máx. ACS con bomba
+      - entity: sensor.aerotermia_duracion_limitada_calentamiento_acs_con_bomba_probable_verificar
+        name: Duración limitada ACS con bomba
+      - entity: sensor.aerotermia_t4_auto_min_frio_probable_verificar
+        name: T4 auto mín (frío)
+      - entity: sensor.aerotermia_t4_auto_max_calor_probable_verificar
+        name: T4 auto máx (calor)
+      - entity: sensor.aerotermia_t1s_modo_vacaciones_calor_probable_verificar
+        name: T1s modo vacaciones
+      - entity: sensor.aerotermia_t5s_modo_vacaciones_acs_probable_verificar
+        name: T5s modo vacaciones
+  - type: grid
+    cards:
+    - type: heading
+      heading: Modo seco y varios (sin identificar)
+      heading_style: title
+      icon: mdi:help-circle-outline
+    - type: entities
+      title: Registros 255-259, 261, 271 — nombre no confirmado
+      entities:
+      - entity: sensor.aerotermia_parametro_modo_seco_1_probable_t_dryup_verificar
+        name: Reg 255 (probable t_DRYUP)
+      - entity: sensor.aerotermia_parametro_modo_seco_2_probable_t_highpeak_verificar
+        name: Reg 256 (probable t_HIGHPEAK)
+      - entity: sensor.aerotermia_parametro_modo_seco_3_probable_t_drydown_verificar
+        name: Reg 257 (probable t_DRYDOWN)
+      - entity: sensor.aerotermia_parametro_modo_seco_4_probable_t_drypeak_verificar
+        name: Reg 258 (probable t_DRYPEAK)
+      - entity: sensor.aerotermia_parametro_modo_seco_5_probable_t_arsth_verificar
+        name: Reg 259 (probable t_ARSTH)
+      - entity: sensor.aerotermia_nivel_limitacion_potencia_de_entrada_probable_verificar
+        name: Reg 261 · límite potencia entrada
+      - entity: sensor.aerotermia_parametro_avanzado_reg_271_sin_identificar
+        name: Reg 271 (sin identificar)

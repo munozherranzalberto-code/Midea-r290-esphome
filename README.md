@@ -1,0 +1,114 @@
+# Midea R290 · ESPHome + Home Assistant
+
+Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290) en Home Assistant mediante **ESPHome y Modbus RTU** (RS-485). Sin nube y sin pasarelas de pago.
+
+*English summary at the bottom.*
+
+## Qué incluye
+
+| Carpeta | Contenido |
+|---|---|
+| `esphome/midea-r290.yaml` | Paquete ESPHome reutilizable: ~175 registros (temperaturas, energía, COP, presiones, alarmas, consignas, modos…) |
+| `esphome/midea-r290-diagnostico.yaml` | Paquete opcional: volcado de los registros 130-145 para investigar |
+| `esphome/aerotermia-ejemplo.yaml` | Dispositivo de ejemplo (Seeed XIAO ESP32-C6) |
+| `homeassistant/packages/aerotermia_midea.yaml` | Códigos de error traducidos a texto y helpers para el blueprint |
+| `homeassistant/blueprints/automation/` | Blueprint: cortar la bomba de radiadores si el depósito de inercia está frío |
+| `homeassistant/dashboards/aerotermia.yaml` | Panel completo de 6 vistas |
+| `docs/registros.md` | Mapa de registros Modbus |
+
+Probado en una **Midea R290 Nature Plus 14 kW monofásica** con módulo hidráulico monozona y depósito de inercia.
+
+## Hardware
+
+- Un ESP32 cualquiera. El ejemplo usa una **Seeed XIAO ESP32-C6**.
+- Un transceptor **RS-485 a TTL de 3,3 V**. Lo más cómodo es uno con control de dirección automático; si usas un MAX485 con DE/RE, mira `flow_control_pin` en el paquete.
+- Alimentación de 5 V para el ESP32.
+
+### Cableado
+
+```
+ESP32 TX (GPIO16 / D6) ──► DI  ┐
+ESP32 RX (GPIO17 / D7) ◄── RO  │ transceptor RS-485
+3V3 / GND ─────────────────────┘
+                  A (+) ──► H2 del módulo hidráulico
+                  B (−) ──► H1 del módulo hidráulico
+```
+
+Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu unidad antes de conectar nada. Si ves errores de CRC, invierte A/B o revisa la masa.
+
+## Instalación
+
+### 1. ESPHome
+
+1. Copia `esphome/aerotermia-ejemplo.yaml` a tu carpeta de ESPHome.
+2. Crea los secretos indicados en `esphome/secrets.example.yaml`.
+3. Ajusta los pines en `substitutions` si no usas la XIAO ESP32-C6.
+4. El bloque `packages` ya apunta a este repositorio. Si prefieres no depender de GitHub, usa la opción B (copia local).
+5. Compila, flashea y adopta el dispositivo en Home Assistant.
+
+Deja el nombre `aerotermia`: así las entidades quedan como `sensor.aerotermia_*` y el panel y el paquete funcionan sin tocar nada.
+
+> **Escala de temperaturas.** Lee el registro 189 (sensor *Status bit 2*). Si su BIT8 = 1, tu unidad trabaja en décimas: cambia las sustituciones a `temp_scale: "0.1"`, `mult_t1s: "2"`, `mult_tas: "2"`, `mult_t5s: "10"`.
+
+### 2. Paquete de Home Assistant
+
+1. En `configuration.yaml`, si aún no lo tienes:
+
+   ```yaml
+   homeassistant:
+     packages: !include_dir_named packages
+   ```
+
+2. Copia `homeassistant/packages/aerotermia_midea.yaml` a `/config/packages/` y reinicia.
+
+Esto crea:
+- `sensor.aerotermia_descripcion_error`: el código de error en texto (E0, P1, H6…).
+- `sensor.aerotermia_codigo_extendido_decodificado`
+- Los helpers del blueprint: `input_number.aerotermia_tbt1_minima_bomba`, `input_number.aerotermia_tbt1_histeresis_bomba` e `input_boolean.aerotermia_deposito_frio`.
+
+### 3. Blueprint de corte de bomba (opcional)
+
+Si tienes una bomba de circulación propia (por ejemplo, un relé que mueve el agua del depósito de inercia a los radiadores), este blueprint la apaga cuando **Tbt1** (sonda superior del depósito) baja de la mínima. No la deja encender hasta que el depósito llega a **mínima + histéresis**.
+
+[![Importar blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fmunozherranzalberto-code%2FMidea-r290-esphome%2Fblob%2Fmain%2Fhomeassistant%2Fblueprints%2Fautomation%2Fcorte_bomba_deposito_inercia.yaml)
+
+- Sin dato de la sonda, por defecto **no bloquea**. Es configurable.
+- Mientras bloquea, `input_boolean.aerotermia_deposito_frio` está en `on`. Añádelo como condición en tu automatización de la bomba, para que no intente encenderla y el blueprint tenga que apagarla otra vez.
+
+### 4. Panel
+
+1. Instala **mini-graph-card** desde HACS.
+2. Crea un panel nuevo, ábrelo y entra en **Editar → ⋮ → Editor de configuración en bruto**.
+3. Pega el contenido de `homeassistant/dashboards/aerotermia.yaml`.
+
+Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · Configuración avanzada.
+
+La sección *Bloque temporal* de Diagnóstico necesita el paquete opcional `midea-r290-diagnostico.yaml`. Si no lo usas, bórrala.
+
+## Avisos
+
+- **Escribir registros cambia la configuración real de la unidad.** Los `number`, `select` y `switch` escriben en la bomba de calor. Úsalos con cabeza.
+- Los registros de *Parámetros avanzados 238-271* tienen la dirección deducida de la tabla del fabricante y vienen marcados como *probable, verificar*. Compruébalos con el mando cableado antes de fiarte.
+- Sin kit solar térmico, Tsolar (reg 146) devuelve basura; por eso no se incluye.
+- Proyecto no oficial, sin relación con Midea. Úsalo bajo tu responsabilidad.
+
+## Contribuir
+
+Si tienes otro modelo o potencia (4-16 kW, trifásica, bizona…), abre un *issue* o un *pull request* con las lecturas que te difieran, sobre todo de los registros marcados como *verificar*.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE).
+
+---
+
+## English summary
+
+Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-Thermal R290) using **ESPHome over Modbus RTU** (RS-485, 9600 8N1, slave 1, terminals H1/H2).
+
+- `esphome/midea-r290.yaml`: reusable ESPHome package with ~175 registers. Include it through `packages:` (remote GitHub package or local copy) and set `tx_pin` / `rx_pin`.
+- `homeassistant/packages/`: error codes decoded to text, plus the helpers used by the blueprint.
+- `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
+- `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).
+
+Entity names and documentation are in Spanish. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.

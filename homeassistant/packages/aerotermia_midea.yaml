@@ -1,0 +1,131 @@
+# =====================================================================
+#  Paquete Home Assistant · Aerotermia Midea R290 (ESPHome)
+#  Instalación: copia este archivo a /config/packages/ y en configuration.yaml:
+#    homeassistant:
+#      packages: !include_dir_named packages
+#  Asume que el dispositivo ESPHome se llama "aerotermia" (entidades
+#  sensor.aerotermia_*). Si lo llamas distinto, cambia el prefijo.
+# =====================================================================
+
+# Ajustes para el blueprint "Corte de bomba por temperatura de depósito"
+input_number:
+  aerotermia_tbt1_minima_bomba:
+    name: Corte bomba radiadores (Tbt1 mínima)
+    min: 15
+    max: 60
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider
+    icon: mdi:thermometer-chevron-down
+  aerotermia_tbt1_histeresis_bomba:
+    name: Histéresis rearme bomba
+    min: 0.5
+    max: 10
+    step: 0.5
+    unit_of_measurement: "°C"
+    mode: slider
+    icon: mdi:arrow-expand-vertical
+
+input_boolean:
+  aerotermia_deposito_frio:
+    name: Depósito de inercia frío (bomba bloqueada)
+    icon: mdi:snowflake-thermometer
+
+# Traducción de los códigos de error a texto
+template:
+  - sensor:
+      - name: "Aerotermia descripción error"
+        unique_id: aerotermia_error_descripcion
+        icon: >-
+          {% if states('sensor.aerotermia_codigo_de_error') in ['0'] %}
+            mdi:check-circle-outline
+          {% else %}
+            mdi:alert-circle-outline
+          {% endif %}
+        state: >-
+          {% set v = states('sensor.aerotermia_codigo_de_error') %}
+          {% if v in ['unknown', 'unavailable', ''] %}
+            Sin datos
+          {% else %}
+            {% set codigos = {
+              0: 'Sin error',
+              1: 'E0 · Fallo de caudal de agua (E8 repetido 3 veces)',
+              2: 'E1 · Fallo de fase, o neutro y fase conectados al revés',
+              3: 'E2 · Fallo de comunicación controlador ↔ módulo hidráulico',
+              4: 'E3 · Fallo sonda salida de agua final (T1)',
+              5: 'E4 · Fallo sonda depósito de agua (T5)',
+              6: 'E5 · Fallo sonda salida refrigerante del condensador (T3)',
+              7: 'E6 · Fallo sonda temperatura ambiente exterior (T4)',
+              8: 'E7 · Fallo sonda superior depósito de inercia (Tbt1)',
+              9: 'E8 · Fallo de caudal de agua',
+              10: 'E9 · Fallo sonda de aspiración del compresor (Th)',
+              11: 'EA · Fallo sonda de descarga del compresor (Tp)',
+              12: 'Eb · Fallo sonda solar térmica (Tsolar, no instalada)',
+              13: 'Ec · Fallo sonda inferior depósito de inercia (Tbt2)',
+              14: 'Ed · Avería sonda entrada de agua (Tw_in)',
+              15: 'EE · Fallo EEPROM del módulo hidráulico',
+              20: 'P0 · Protección por presostato de baja presión',
+              21: 'P1 · Protección por presostato de alta presión',
+              23: 'P3 · Protección por sobrecorriente del compresor',
+              24: 'P4 · Protección por alta temperatura de descarga',
+              25: 'P5 · Protección por diferencia excesiva Tw_out - Tw_in',
+              26: 'P6 · Protección del módulo inversor',
+              31: 'Pb · Modo anticongelación',
+              33: 'Pd · Protección por alta temperatura salida refrigerante condensador',
+              38: 'PP · Anomalía Tw_out - Tw_in',
+              39: 'H0 · Fallo comunicación placa principal ↔ control módulo hidráulico',
+              40: 'H1 · Fallo comunicación módulo inversor ↔ placa principal',
+              41: 'H2 · Fallo sonda líquido refrigerante (T2)',
+              42: 'H3 · Fallo sonda gas refrigerante (T2B)',
+              43: 'H4 · Protección P6 (L0/L1) repetida 3 veces',
+              44: 'H5 · Fallo sonda temperatura ambiente interior (Ta)',
+              45: 'H6 · Fallo del motor del ventilador DC',
+              46: 'H7 · Protección por tensión',
+              47: 'H8 · Fallo del sensor de presión',
+              48: 'H9 · Fallo sonda salida de agua zona 2 (Tw2)',
+              49: 'HA · Fallo sonda salida de agua (Tw_out)',
+              50: 'Hb · Protección PP repetida 3 veces con Tw_out < 7°C',
+              52: 'Hd · Fallo de comunicación entre módulos hidráulicos (en paralelo)',
+              53: 'HE · Error de comunicación entre placa principal y placa del termostato',
+              54: 'HF · Fallo EEPROM placa del módulo inversor',
+              55: 'HH · Código H6 mostrado 10 veces en 2 horas',
+              57: 'HP · Baja presión (Pe<0.6) repetida 3 veces en 1 hora',
+              65: 'C7 · Protección por alta temperatura del módulo transductor',
+              112: 'bH · Fallo de la placa PED',
+              116: 'F1 · Protección por baja tensión del bus DC',
+              134: 'L0 · Protección del módulo',
+              135: 'L1 · Protección por baja tensión del bus DC',
+              136: 'L2 · Protección por alta tensión del bus DC',
+              138: 'L4 · Fallo MCE',
+              139: 'L5 · Protección de velocidad cero',
+              141: 'L7 · Fallo de secuencia de fases',
+              142: 'L8 · Diferencia de velocidad >15Hz entre reloj delantero y trasero',
+              143: 'L9 · Diferencia de velocidad >15Hz entre velocidad real y consigna'
+            } %}
+            {{ codigos.get(v | int, 'Código ' ~ v ~ ' no documentado en la tabla 1') }}
+          {% endif %}
+  
+      - name: "Aerotermia código extendido decodificado"
+        unique_id: aerotermia_error_extendido_decodificado
+        icon: mdi:alert-decagram-outline
+        state: >-
+          {% set v = states('sensor.aerotermia_codigo_de_error_extendido') %}
+          {% if v in ['unknown', 'unavailable', ''] %}
+            Sin datos
+          {% else %}
+            {% set n = v | int %}
+            {% if n == 0 %}
+              Sin código adicional
+            {% else %}
+              {% set letras = ['A','b','C','E','F','H','L','J','n','P','r','t','U'] %}
+              {% set banda = (n - 1) // 20 %}
+              {% set pos = (n - 1) % 20 %}
+              {% if banda < letras | length %}
+                {% set letra = letras[banda] %}
+                {% set sufijo = '0123456789ABCDEF'[pos] if pos < 16 else ['H','L','P','U'][pos - 16] %}
+                {{ letra }}{{ sufijo }} (código {{ n }} · formato de fábrica, tabla 2 no da descripción de texto)
+              {% else %}
+                Código {{ n }} fuera del rango documentado (tabla 2)
+              {% endif %}
+            {% endif %}
+          {% endif %}

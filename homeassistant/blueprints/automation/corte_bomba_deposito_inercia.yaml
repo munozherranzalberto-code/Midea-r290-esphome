@@ -1,0 +1,114 @@
+blueprint:
+  name: Corte de bomba por temperatura de depósito de inercia
+  description: >
+    Apaga la bomba de circulación (radiadores / suelo radiante) cuando la sonda
+    superior del depósito de inercia (Tbt1) baja de una temperatura mínima, y
+    no la deja encender hasta que el depósito recupera mínima + histéresis.
+
+    Mientras está bloqueada, el input_boolean indicado queda en "on": úsalo como
+    condición en tu propia lógica de control de la bomba para evitar que
+    intente encenderla.
+
+    Pensado para aerotermia Midea R290 con ESPHome, pero sirve con cualquier
+    sensor de temperatura y cualquier switch.
+  domain: automation
+  author: midea-r290-esphome
+  source_url: https://github.com/munozherranzalberto-code/Midea-r290-esphome/blob/main/homeassistant/blueprints/automation/corte_bomba_deposito_inercia.yaml
+  input:
+    sensor_deposito:
+      name: Sensor temperatura depósito (Tbt1)
+      default: sensor.aerotermia_tbt1_deposito_inercia_sup
+      selector:
+        entity:
+          filter:
+            - domain: sensor
+              device_class: temperature
+    bomba:
+      name: Bomba de circulación
+      selector:
+        entity:
+          filter:
+            - domain: switch
+    minima:
+      name: Temperatura mínima (helper)
+      description: input_number con la temperatura por debajo de la cual se corta la bomba.
+      default: input_number.aerotermia_tbt1_minima_bomba
+      selector:
+        entity:
+          filter:
+            - domain: input_number
+    histeresis:
+      name: Histéresis de rearme (helper)
+      description: input_number con los grados por encima de la mínima para volver a permitir la bomba.
+      default: input_number.aerotermia_tbt1_histeresis_bomba
+      selector:
+        entity:
+          filter:
+            - domain: input_number
+    bloqueo:
+      name: Indicador de bloqueo (helper)
+      description: input_boolean que queda en "on" mientras el depósito está frío.
+      default: input_boolean.aerotermia_deposito_frio
+      selector:
+        entity:
+          filter:
+            - domain: input_boolean
+    bloquear_sin_dato:
+      name: Bloquear si el sensor no da dato
+      description: >
+        Si está activado, la bomba se bloquea cuando la sonda está unavailable/unknown.
+        Si no, se mantiene el último estado (por defecto: no bloquear por fallo de sonda).
+      default: false
+      selector:
+        boolean: {}
+
+mode: queued
+max_exceeded: silent
+
+triggers:
+  - trigger: state
+    entity_id: !input sensor_deposito
+  - trigger: state
+    entity_id: !input bomba
+    to: "on"
+  - trigger: state
+    entity_id:
+      - !input minima
+      - !input histeresis
+  - trigger: homeassistant
+    event: start
+  - trigger: time_pattern
+    minutes: "/5"
+
+variables:
+  sensor_deposito: !input sensor_deposito
+  bomba: !input bomba
+  minima_e: !input minima
+  histeresis_e: !input histeresis
+  bloqueo: !input bloqueo
+  bloquear_sin_dato: !input bloquear_sin_dato
+  t: "{{ states(sensor_deposito) | float(none) }}"
+  minima: "{{ states(minima_e) | float(35) }}"
+  hist: "{{ states(histeresis_e) | float(2) }}"
+  frio_antes: "{{ is_state(bloqueo, 'on') }}"
+  frio: >-
+    {%- if t is none -%}{{ bloquear_sin_dato or frio_antes }}
+    {%- elif t < minima -%}{{ true }}
+    {%- elif t >= minima + hist -%}{{ false }}
+    {%- else -%}{{ frio_antes }}{%- endif -%}
+
+actions:
+  - if:
+      - condition: template
+        value_template: "{{ frio != frio_antes }}"
+    then:
+      - action: "input_boolean.turn_{{ 'on' if frio else 'off' }}"
+        target:
+          entity_id: "{{ bloqueo }}"
+  - if:
+      - condition: template
+        value_template: "{{ frio and is_state(bomba, 'on') }}"
+    then:
+      - action: switch.turn_off
+        target:
+          entity_id: "{{ bomba }}"
