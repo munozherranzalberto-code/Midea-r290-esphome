@@ -15,8 +15,16 @@ Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290
 | `homeassistant/blueprints/automation/` | Blueprint: cortar la bomba de radiadores si el depósito de inercia está frío |
 | `homeassistant/dashboards/aerotermia.yaml` | Panel completo de 6 vistas |
 | `docs/registros.md` | Mapa de registros Modbus |
+| `docs/120L-modbus-mapping-0052003044313-V-H.pdf` | Tabla Modbus oficial de Midea (mando cableado 120L, rev. V-H) |
 
 Probado en una **Midea R290 Nature Plus 14 kW monofásica** con módulo hidráulico monozona y depósito de inercia.
+
+## Compatibilidad
+
+El mapa de registros es el del **mando cableado Midea 120L** (tabla *0052003044313*, incluida en [`docs/`](docs/120L-modbus-mapping-0052003044313-V-H.pdf); [fuente oficial](https://www.emhbt.com/content/dam/functional-site/emhbt/manual/m-thermal/r290-nature/modbus-mapping-table-120l/120L-modbus-mapping-0052003044313-V-H.pdf)). Esa tabla es común a muchas aerotermias fabricadas por Midea, también de otras marcas (Clivet, Immergas…), así que el paquete debería funcionar en ellas. Compara antes los registros con la tabla de tu unidad.
+
+- El Modbus lo da el **mando cableado** por H1/H2: tiene que estar conectado.
+- La dirección esclava es la de *HMI Address for BMS* (menú FOR SERVICEMAN).
 
 ## Hardware
 
@@ -111,4 +119,4 @@ Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
 - `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).
 
-Entity names and documentation are in Spanish. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.
+Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.
