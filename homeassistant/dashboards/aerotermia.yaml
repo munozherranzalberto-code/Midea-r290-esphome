@@ -727,47 +727,33 @@ views:
   - type: grid
     cards:
     - type: heading
-      heading: Bloque temporal (búsqueda de caudal)
+      heading: Estado de la unidad
       heading_style: title
-      icon: mdi:flask-outline
-    - type: markdown
-      content: 'Registros 130-145 sin identificar todavía. Arranca calefacción o ACS, espera a que Pump_i esté en marcha y busca el valor entre 150-250 (=1,50-2,50 m³/h): ese es el caudal. Los T1s calculados
-        por curva deberían salir 30-55.'
+      icon: mdi:water-pump
     - type: entities
-      title: DIAG 130-145
       entities:
-      - entity: sensor.aerotermia_diag_reg_130
-        name: Reg 130
-      - entity: sensor.aerotermia_diag_reg_131
-        name: Reg 131
-      - entity: sensor.aerotermia_diag_reg_132
-        name: Reg 132
-      - entity: sensor.aerotermia_diag_reg_133
-        name: Reg 133
-      - entity: sensor.aerotermia_diag_reg_134
-        name: Reg 134
-      - entity: sensor.aerotermia_diag_reg_135
-        name: Reg 135
-      - entity: sensor.aerotermia_diag_reg_136
-        name: Reg 136
-      - entity: sensor.aerotermia_diag_reg_137
-        name: Reg 137
-      - entity: sensor.aerotermia_diag_reg_138
-        name: Reg 138
-      - entity: sensor.aerotermia_diag_reg_139
-        name: Reg 139
-      - entity: sensor.aerotermia_diag_reg_140
-        name: Reg 140
-      - entity: sensor.aerotermia_diag_reg_141
-        name: Reg 141
-      - entity: sensor.aerotermia_diag_reg_142
-        name: Reg 142
-      - entity: sensor.aerotermia_diag_reg_143
-        name: Reg 143
-      - entity: sensor.aerotermia_diag_reg_144
-        name: Reg 144
-      - entity: sensor.aerotermia_diag_reg_145
-        name: Reg 145
+      - entity: sensor.aerotermia_caudal_de_agua
+        name: Caudal
+      - entity: sensor.aerotermia_capacidad_modulo_hidraulico
+        name: Capacidad módulo hidráulico
+      - entity: sensor.aerotermia_frecuencia_objetivo_compresor
+        name: Frecuencia objetivo
+      - entity: sensor.aerotermia_corriente_bus_dc
+        name: Corriente bus DC
+      - entity: sensor.aerotermia_tension_bus_dc
+        name: Tensión bus DC
+      - entity: sensor.aerotermia_temperatura_modulo_tf
+        name: Temperatura módulo TF
+      - entity: sensor.aerotermia_t1s_calculada_curva_z1
+        name: T1s curva Z1
+      - entity: sensor.aerotermia_codigo_limite_corriente_unidad_exterior
+        name: Límite corriente ODU
+      - entity: sensor.aerotermia_consumo_electrico_total_143_144
+        name: Consumo eléctrico total
+      - entity: sensor.aerotermia_energia_producida_total_145_146
+        name: Energía producida total
+      - entity: sensor.aerotermia_version_software_modulo_hidraulico
+        name: Versión software
   - type: grid
     cards:
     - type: heading
@@ -845,8 +831,12 @@ views:
       title: Modos especiales
       state_color: true
       entities:
-      - entity: binary_sensor.aerotermia_desescarche_sin_verificar
-        name: Desescarche (bit sin verificar)
+      - entity: binary_sensor.aerotermia_desescarche
+        name: Desescarche
+      - entity: binary_sensor.aerotermia_antihielo
+        name: Antihielo
+      - entity: binary_sensor.aerotermia_compresor_en_marcha
+        name: Compresor en marcha
       - entity: binary_sensor.aerotermia_desinfeccion_en_curso
         name: Desinfección legionela
       - entity: binary_sensor.aerotermia_operacion_acs
@@ -1017,7 +1007,7 @@ views:
       heading_style: title
       icon: mdi:snowflake-variant
     - type: entities
-      title: Puntos de curva (confianza alta)
+      title: Puntos de curva
       entities:
       - entity: sensor.aerotermia_dt1_curva_frio_z1
         name: dT1
@@ -1028,15 +1018,15 @@ views:
       - entity: sensor.aerotermia_t4_min_curva_frio
         name: T4 mín
     - type: entities
-      title: Puntos personalizados (probable, verificar)
+      title: Puntos personalizados
       entities:
-      - entity: sensor.aerotermia_curva_frio_z1_t1setc1_probable_verificar
+      - entity: sensor.aerotermia_curva_frio_z1_t1setc1
         name: T1SetC1
-      - entity: sensor.aerotermia_curva_frio_z1_t1setc2_probable_verificar
+      - entity: sensor.aerotermia_curva_frio_z1_t1setc2
         name: T1SetC2
-      - entity: sensor.aerotermia_curva_frio_z1_t4c1_probable_verificar
+      - entity: sensor.aerotermia_curva_frio_z1_t4c1
         name: T4C1
-      - entity: sensor.aerotermia_curva_frio_z1_t4c2_probable_verificar
+      - entity: sensor.aerotermia_curva_frio_z1_t4c2
         name: T4C2
   - type: grid
     cards:
@@ -1045,7 +1035,7 @@ views:
       heading_style: title
       icon: mdi:radiator
     - type: entities
-      title: Puntos de curva (confianza alta)
+      title: Puntos de curva
       entities:
       - entity: sensor.aerotermia_dt1_curva_calor_z1
         name: dT1
@@ -1055,20 +1045,20 @@ views:
         name: T4 máx
       - entity: sensor.aerotermia_t4_min_curva_calor
         name: T4 mín
-      - entity: sensor.aerotermia_t1s_precalentamiento_suelo_probable_verificar
+      - entity: sensor.aerotermia_t1s_precalentamiento_suelo
         name: T1s precalentamiento suelo
     - type: entities
-      title: Puntos personalizados (probable, verificar)
+      title: Puntos personalizados
       entities:
-      - entity: sensor.aerotermia_curva_calor_z1_t1seth1_probable_verificar
+      - entity: sensor.aerotermia_curva_calor_z1_t1seth1
         name: T1SetH1
-      - entity: sensor.aerotermia_curva_calor_z1_t1seth2_probable_verificar
+      - entity: sensor.aerotermia_curva_calor_z1_t1seth2
         name: T1SetH2
-      - entity: sensor.aerotermia_curva_calor_z1_t4h1_probable_verificar
+      - entity: sensor.aerotermia_curva_calor_z1_t4h1
         name: T4H1
-      - entity: sensor.aerotermia_curva_calor_z1_t4h2_probable_verificar
+      - entity: sensor.aerotermia_curva_calor_z1_t4h2
         name: T4H2
-      - entity: sensor.aerotermia_retardo_bomba_probable_t_delay_pump_verificar
+      - entity: sensor.aerotermia_retardo_bomba_t_delay_pump
         name: Retardo bomba
   - type: grid
     cards:
@@ -1077,7 +1067,7 @@ views:
       heading_style: title
       icon: mdi:heating-coil
     - type: entities
-      title: Parámetros IBH y AHS (confianza alta)
+      title: Parámetros IBH y AHS
       entities:
       - entity: sensor.aerotermia_t4_encendido_ibh
         name: T4 encendido IBH
@@ -1088,51 +1078,53 @@ views:
       - entity: sensor.aerotermia_t4_encendido_ahs
         name: T4 encendido AHS
     - type: entities
-      title: Potencias (probable, verificar)
+      title: Potencias
       entities:
-      - entity: sensor.aerotermia_potencia_ibh1_probable_verificar
+      - entity: sensor.aerotermia_potencia_ibh1
         name: Potencia IBH1
-      - entity: sensor.aerotermia_potencia_ibh2_probable_verificar
+      - entity: sensor.aerotermia_potencia_ibh2
         name: Potencia IBH2
-      - entity: sensor.aerotermia_potencia_tbh_probable_verificar
+      - entity: sensor.aerotermia_potencia_tbh
         name: Potencia TBH
       - type: divider
-      - entity: sensor.aerotermia_dt1_encendido_ahs_probable_verificar
+      - entity: sensor.aerotermia_dt1_encendido_ahs
         name: dT1 encendido AHS
-      - entity: sensor.aerotermia_retardo_ahs_probable_verificar
+      - entity: sensor.aerotermia_retardo_ahs
         name: Retardo AHS
-      - entity: sensor.aerotermia_duracion_max_calentamiento_acs_con_bomba_probable_verificar
+      - entity: sensor.aerotermia_duracion_max_calentamiento_acs_con_bomba
         name: Duración máx. ACS con bomba
-      - entity: sensor.aerotermia_duracion_limitada_calentamiento_acs_con_bomba_probable_verificar
+      - entity: sensor.aerotermia_duracion_limitada_calentamiento_acs_con_bomba
         name: Duración limitada ACS con bomba
-      - entity: sensor.aerotermia_t4_auto_min_frio_probable_verificar
+      - entity: sensor.aerotermia_t4_auto_min_frio
         name: T4 auto mín (frío)
-      - entity: sensor.aerotermia_t4_auto_max_calor_probable_verificar
+      - entity: sensor.aerotermia_t4_auto_max_calor
         name: T4 auto máx (calor)
-      - entity: sensor.aerotermia_t1s_modo_vacaciones_calor_probable_verificar
+      - entity: sensor.aerotermia_t1s_modo_vacaciones_calor
         name: T1s modo vacaciones
-      - entity: sensor.aerotermia_t5s_modo_vacaciones_acs_probable_verificar
+      - entity: sensor.aerotermia_t5s_modo_vacaciones_acs
         name: T5s modo vacaciones
   - type: grid
     cards:
     - type: heading
-      heading: Modo seco y varios (sin identificar)
+      heading: Secado de suelo y varios
       heading_style: title
       icon: mdi:help-circle-outline
     - type: entities
-      title: Registros 255-259, 261, 271 — nombre no confirmado
+      title: Registros 255-259, 269-270
       entities:
-      - entity: sensor.aerotermia_parametro_modo_seco_1_probable_t_dryup_verificar
-        name: Reg 255 (probable t_DRYUP)
-      - entity: sensor.aerotermia_parametro_modo_seco_2_probable_t_highpeak_verificar
-        name: Reg 256 (probable t_HIGHPEAK)
-      - entity: sensor.aerotermia_parametro_modo_seco_3_probable_t_drydown_verificar
-        name: Reg 257 (probable t_DRYDOWN)
-      - entity: sensor.aerotermia_parametro_modo_seco_4_probable_t_drypeak_verificar
-        name: Reg 258 (probable t_DRYPEAK)
-      - entity: sensor.aerotermia_parametro_modo_seco_5_probable_t_arsth_verificar
-        name: Reg 259 (probable t_ARSTH)
-      - entity: sensor.aerotermia_nivel_limitacion_potencia_de_entrada_probable_verificar
-        name: Reg 261 · límite potencia entrada
-      - entity: sensor.aerotermia_parametro_avanzado_reg_271_sin_identificar
-        name: Reg 271 (sin identificar)
+      - entity: sensor.aerotermia_secado_suelo_dias_subida_t_dryup
+        name: t_DRYUP · días subida
+      - entity: sensor.aerotermia_secado_suelo_dias_pico_t_highpeak
+        name: t_HIGHPEAK · días pico
+      - entity: sensor.aerotermia_secado_suelo_dias_bajada_t_drydown
+        name: t_DRYDOWN · días bajada
+      - entity: sensor.aerotermia_secado_suelo_temperatura_pico_t_drypeak
+        name: t_DRYPEAK · temp. pico
+      - entity: sensor.aerotermia_precalentamiento_suelo_horas_t_arsth
+        name: t_ARSTH · horas precalentamiento
+      - entity: sensor.aerotermia_nivel_limitacion_potencia_de_entrada
+        name: Límite potencia entrada
+      - entity: sensor.aerotermia_t4_renovacion_frio_t_t4_fresh_c
+        name: T4 renovación frío
+      - entity: sensor.aerotermia_t4_renovacion_calor_t_t4_fresh_h
+        name: T4 renovación calor

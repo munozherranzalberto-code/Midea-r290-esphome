@@ -1,8 +1,6 @@
 # Mapa de registros Modbus
 
-Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (base 0) según la tabla Midea 0052003044313 V-G.
-
-> Los registros marcados como *probable / verificar* en su nombre tienen la dirección deducida de la tabla del fabricante y no están confirmados en una unidad real.
+Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (base 0) según la tabla Midea 0052003044313 **V-H** del mando cableado 120L ([PDF](120L-modbus-mapping-0052003044313-V-H.pdf)).
 
 | Reg | Tipo | Nombre | Formato | Unidad | Escritura |
 |---:|---|---|---|---|---|
@@ -15,14 +13,14 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 9 | select | Forzar IBH | U_WORD |  | sí |
 | 11 | number | Consigna T1s zona 1 | U_WORD | °C | sí |
 | 12 | number | Consigna T1s zona 2 | U_WORD | °C | sí |
-| 14 | switch | Zona 2 (agua) | bit 0x1 |  | sí |
-| 15 | switch | ACS | bit 0x1 |  | sí |
-| 16 | switch | Zona 1 (agua) | bit 0x1 |  | sí |
-| 17 | switch | Zonas 1 y 2 (temperatura ambiente) | bit 0x1 |  | sí |
+| 14 | switch | Zona 2 (agua) | mask 0x0001 |  | sí |
+| 15 | switch | ACS | mask 0x0001 |  | sí |
+| 16 | switch | Zona 1 (agua) | mask 0x0001 |  | sí |
+| 17 | switch | Zonas 1 y 2 (temperatura ambiente) | mask 0x0001 |  | sí |
 | 18 | select | Curva climática zona 1 | U_WORD |  | sí |
 | 19 | select | Curva climática zona 2 | U_WORD |  | sí |
 | 20 | select | Nivel modo silencioso | U_WORD |  | sí |
-| 21 | binary_sensor | Desinfección en curso | bit 0x10 |  |  |
+| 21 | binary_sensor | Desinfección en curso | mask 0x0010 |  |  |
 | 100 | sensor | Frecuencia compresor | U_WORD | Hz |  |
 | 101 | sensor | Modo actual (raw) | U_WORD |  |  |
 | 102 | sensor | Velocidad ventilador | U_WORD | rpm |  |
@@ -48,35 +46,42 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 122 | sensor | Horas compresor | U_WORD | h |  |
 | 123 | sensor | Capacidad unidad | U_WORD | kW |  |
 | 124 | sensor | Código de error | U_WORD |  |  |
-| 128 | binary_sensor | Alarma | bit 0x1000 |  |  |
-| 128 | binary_sensor | Bomba externa Pump_o | bit 0x40 |  |  |
-| 128 | binary_sensor | Bomba interna Pump_i | bit 0x8 |  |  |
-| 128 | binary_sensor | Bomba recirculación ACS Pump_d | bit 0x80 |  |  |
-| 128 | binary_sensor | Bomba zona 2 Pump_c | bit 0x100 |  |  |
-| 128 | binary_sensor | Desescarche (sin verificar) | bit 0x2000 |  |  |
-| 128 | binary_sensor | IBH1 resistencia circuito | bit 0x1 |  |  |
-| 128 | binary_sensor | IBH2 resistencia circuito | bit 0x2 |  |  |
-| 128 | binary_sensor | SV1 válvula 3 vías | bit 0x10 |  |  |
-| 128 | binary_sensor | SV2 | bit 0x20 |  |  |
-| 128 | binary_sensor | TBH resistencia ACS | bit 0x4 |  |  |
 | 128 | sensor | Status bit 1 (reg 128) | U_WORD |  |  |
+| 128 | binary_sensor | Desescarche | mask 0x0002 |  |  |
+| 128 | binary_sensor | Antihielo | mask 0x0004 |  |  |
+| 128 | binary_sensor | Retorno de aceite | mask 0x0008 |  |  |
+| 128 | binary_sensor | Encendido remoto válido | mask 0x0010 |  |  |
+| 128 | binary_sensor | Termostato ambiente calor (HT) | mask 0x0040 |  |  |
+| 128 | binary_sensor | Termostato ambiente frío (CL) | mask 0x0080 |  |  |
+| 128 | binary_sensor | Antihielo depósito ACS | mask 0x0200 |  |  |
 | 129 | sensor | Carga (load output) | U_WORD |  |  |
-| 130 | sensor | DIAG reg 130 (opcional) | U_WORD |  |  |
-| 131 | sensor | DIAG reg 131 (opcional) | U_WORD |  |  |
-| 132 | sensor | DIAG reg 132 (opcional) | U_WORD |  |  |
-| 133 | sensor | DIAG reg 133 (opcional) | U_WORD |  |  |
-| 134 | sensor | DIAG reg 134 (opcional) | U_WORD |  |  |
-| 135 | sensor | DIAG reg 135 (opcional) | S_WORD |  |  |
-| 136 | sensor | DIAG reg 136 (opcional) | U_WORD |  |  |
-| 137 | sensor | DIAG reg 137 (opcional) | U_WORD |  |  |
-| 138 | sensor | DIAG reg 138 (opcional) | U_WORD |  |  |
-| 139 | sensor | DIAG reg 139 (opcional) | U_WORD |  |  |
-| 140 | sensor | DIAG reg 140 (opcional) | U_WORD |  |  |
-| 141 | sensor | DIAG reg 141 (opcional) | S_WORD |  |  |
-| 142 | sensor | DIAG reg 142 (opcional) | U_WORD |  |  |
-| 143 | sensor | DIAG reg 143 (opcional) | U_WORD |  |  |
-| 144 | sensor | DIAG reg 144 (opcional) | U_WORD |  |  |
-| 145 | sensor | DIAG reg 145 (opcional) | U_WORD |  |  |
+| 129 | binary_sensor | IBH1 resistencia circuito | mask 0x0001 |  |  |
+| 129 | binary_sensor | IBH2 resistencia circuito | mask 0x0002 |  |  |
+| 129 | binary_sensor | TBH resistencia ACS | mask 0x0004 |  |  |
+| 129 | binary_sensor | Bomba interna Pump_i | mask 0x0008 |  |  |
+| 129 | binary_sensor | SV1 válvula 3 vías | mask 0x0010 |  |  |
+| 129 | binary_sensor | SV2 | mask 0x0020 |  |  |
+| 129 | binary_sensor | Bomba externa Pump_o | mask 0x0040 |  |  |
+| 129 | binary_sensor | Bomba recirculación ACS Pump_d | mask 0x0080 |  |  |
+| 129 | binary_sensor | Bomba zona 2 Pump_c | mask 0x0100 |  |  |
+| 129 | binary_sensor | SV3 | mask 0x0200 |  |  |
+| 129 | binary_sensor | Resistencia cárter | mask 0x0400 |  |  |
+| 129 | binary_sensor | Alarma | mask 0x1000 |  |  |
+| 129 | binary_sensor | Compresor en marcha | mask 0x2000 |  |  |
+| 129 | binary_sensor | Fuente auxiliar AHS | mask 0x4000 |  |  |
+| 129 | binary_sensor | Salida desescarche | mask 0x8000 |  |  |
+| 130 | sensor | Versión software módulo hidráulico | U_WORD |  |  |
+| 132 | sensor | Frecuencia objetivo compresor | U_WORD | Hz |  |
+| 133 | sensor | Corriente bus DC | U_WORD | A |  |
+| 134 | sensor | Tensión bus DC | U_WORD | V |  |
+| 135 | sensor | Temperatura módulo TF | S_WORD | °C |  |
+| 136 | sensor | T1s calculada curva Z1 | U_WORD | °C |  |
+| 137 | sensor | T1s calculada curva Z2 | U_WORD | °C |  |
+| 138 | sensor | Caudal de agua | U_WORD | m³/h |  |
+| 139 | sensor | Código límite corriente unidad exterior | U_WORD |  |  |
+| 140 | sensor | Capacidad módulo hidráulico | U_WORD | kW |  |
+| 143 | sensor | Consumo eléctrico total (143-144) | U_DWORD | kWh |  |
+| 145 | sensor | Energía producida total (145-146) | U_DWORD | kWh |  |
 | 148 | sensor | Potencia calorífica instantánea | U_WORD | kW |  |
 | 149 | sensor | Potencia renovable calefacción | U_WORD | kW |  |
 | 150 | sensor | Consumo eléctrico calefacción instantáneo | U_WORD | kW |  |
@@ -111,13 +116,13 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 195 | sensor | T9o salida segundo PHE | U_WORD | °C |  |
 | 196 | sensor | Apertura EXV2 | U_WORD | P |  |
 | 197 | sensor | Apertura EXV3 | U_WORD | P |  |
-| 198 | binary_sensor | Contabilidad energética habilitada | bit 0x100 |  |  |
-| 198 | binary_sensor | IBH habilitado | bit 0x400 |  |  |
-| 198 | binary_sensor | Operación ACS | bit 0x20 |  |  |
-| 198 | binary_sensor | Operación calefacción | bit 0x10 |  |  |
-| 198 | binary_sensor | Operación refrigeración | bit 0x8 |  |  |
-| 198 | binary_sensor | TBH habilitado | bit 0x8000 |  |  |
 | 198 | sensor | Status bit 3 (reg 198) | U_WORD |  |  |
+| 198 | binary_sensor | Operación refrigeración | mask 0x0008 |  |  |
+| 198 | binary_sensor | Operación calefacción | mask 0x0010 |  |  |
+| 198 | binary_sensor | Operación ACS | mask 0x0020 |  |  |
+| 198 | binary_sensor | Contabilidad energética habilitada | mask 0x0100 |  |  |
+| 198 | binary_sensor | IBH habilitado | mask 0x0400 |  |  |
+| 198 | binary_sensor | TBH habilitado | mask 0x8000 |  |  |
 | 199 | sensor | Modo bomba de calor (raw) | U_WORD |  |  |
 | 201 | sensor | Límite superior T1s refrigeración (raw) | U_WORD |  |  |
 | 202 | sensor | Límite inferior T1s refrigeración (raw) | U_WORD |  |  |
@@ -130,54 +135,55 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 209 | number | Duración bomba Pump_D | U_WORD | min | sí |
 | 212 | sensor | dT5_On (histéresis ACS) | U_WORD | °C |  |
 | 213 | sensor | dT1S5 | U_WORD | °C |  |
-| 215 | sensor | T4 DHW máx | U_WORD | °C |  |
-| 216 | sensor | T4 DHW mín | U_WORD | °C |  |
+| 215 | sensor | T4 DHW máx | S_WORD | °C |  |
+| 216 | sensor | T4 DHW mín | S_WORD | °C |  |
 | 217 | sensor | Retardo TBH | U_WORD | min |  |
 | 218 | sensor | dT5 apagado TBH | U_WORD | °C |  |
-| 219 | sensor | T4 encendido TBH | U_WORD | °C |  |
+| 219 | sensor | T4 encendido TBH | S_WORD | °C |  |
 | 220 | sensor | T5s desinfección | U_WORD | °C |  |
 | 221 | sensor | Duración máxima desinfección | U_WORD | min |  |
 | 222 | sensor | Duración a alta temp. desinfección | U_WORD | min |  |
 | 224 | sensor | dT1 curva frío Z1 | U_WORD | °C |  |
 | 225 | sensor | dT curva frío Z1 | U_WORD | °C |  |
-| 226 | sensor | T4 máx curva frío | U_WORD | °C |  |
-| 227 | sensor | T4 mín curva frío | U_WORD | °C |  |
+| 226 | sensor | T4 máx curva frío | S_WORD | °C |  |
+| 227 | sensor | T4 mín curva frío | S_WORD | °C |  |
 | 229 | sensor | dT1 curva calor Z1 | U_WORD | °C |  |
 | 230 | sensor | dT curva calor Z1 | U_WORD | °C |  |
-| 231 | sensor | T4 máx curva calor | U_WORD | °C |  |
-| 232 | sensor | T4 mín curva calor | U_WORD | °C |  |
-| 233 | sensor | T4 encendido IBH | U_WORD | °C |  |
+| 231 | sensor | T4 máx curva calor | S_WORD | °C |  |
+| 232 | sensor | T4 mín curva calor | S_WORD | °C |  |
+| 233 | sensor | T4 encendido IBH | S_WORD | °C |  |
 | 234 | sensor | dT1 encendido IBH | U_WORD | °C |  |
 | 235 | sensor | Retardo IBH | U_WORD | min |  |
-| 237 | sensor | T4 encendido AHS | U_WORD | °C |  |
-| 238 | sensor | dT1 encendido AHS (probable, verificar) | U_WORD | °C |  |
-| 240 | sensor | Retardo AHS (probable, verificar) | U_WORD | min |  |
-| 241 | sensor | Duración máx. calentamiento ACS con bomba (probable, verificar) | U_WORD | min |  |
-| 242 | sensor | Duración limitada calentamiento ACS con bomba (probable, verificar) | U_WORD | min |  |
-| 243 | sensor | T4 auto mín frío (probable, verificar) | U_WORD | °C |  |
-| 244 | sensor | T4 auto máx calor (probable, verificar) | U_WORD | °C |  |
-| 245 | sensor | T1s modo vacaciones calor (probable, verificar) | U_WORD | °C |  |
-| 246 | sensor | T5s modo vacaciones ACS (probable, verificar) | U_WORD | °C |  |
-| 250 | sensor | Potencia IBH1 (probable, verificar) | U_WORD | W |  |
-| 251 | sensor | Potencia IBH2 (probable, verificar) | U_WORD | W |  |
-| 252 | sensor | Potencia TBH (probable, verificar) | U_WORD | W |  |
-| 255 | sensor | Parámetro modo seco 1 (probable t_DRYUP, verificar) | U_WORD |  |  |
-| 256 | sensor | Parámetro modo seco 2 (probable t_HIGHPEAK, verificar) | U_WORD |  |  |
-| 257 | sensor | Parámetro modo seco 3 (probable t_DRYDOWN, verificar) | U_WORD |  |  |
-| 258 | sensor | Parámetro modo seco 4 (probable t_DRYPEAK, verificar) | U_WORD |  |  |
-| 259 | sensor | Parámetro modo seco 5 (probable t_ARSTH, verificar) | U_WORD |  |  |
-| 260 | sensor | T1s precalentamiento suelo (probable, verificar) | U_WORD | °C |  |
-| 261 | sensor | Nivel limitación potencia de entrada (probable, verificar) | U_WORD |  |  |
-| 262 | sensor | Curva frío Z1 · T1SetC1 (probable, verificar) | U_WORD | °C |  |
-| 263 | sensor | Curva frío Z1 · T1SetC2 (probable, verificar) | U_WORD | °C |  |
-| 264 | sensor | Curva frío Z1 · T4C1 (probable, verificar) | U_WORD | °C |  |
-| 265 | sensor | Curva frío Z1 · T4C2 (probable, verificar) | U_WORD | °C |  |
-| 266 | sensor | Curva calor Z1 · T1SetH1 (probable, verificar) | U_WORD | °C |  |
-| 267 | sensor | Curva calor Z1 · T1SetH2 (probable, verificar) | U_WORD | °C |  |
-| 268 | sensor | Curva calor Z1 · T4H1 (probable, verificar) | U_WORD | °C |  |
-| 269 | sensor | Curva calor Z1 · T4H2 (probable, verificar) | U_WORD | °C |  |
-| 270 | sensor | Retardo bomba (probable t_Delay pump, verificar) | U_WORD |  |  |
-| 271 | sensor | Parámetro avanzado reg 271 (sin identificar) | U_WORD |  |  |
+| 237 | sensor | T4 encendido AHS | S_WORD | °C |  |
+| 238 | sensor | dT1 encendido AHS | U_WORD | °C |  |
+| 240 | sensor | Retardo AHS | U_WORD | min |  |
+| 241 | sensor | Duración máx. calentamiento ACS con bomba | U_WORD | min |  |
+| 242 | sensor | Duración limitada calentamiento ACS con bomba | U_WORD | min |  |
+| 243 | sensor | T4 auto mín frío | S_WORD | °C |  |
+| 244 | sensor | T4 auto máx calor | S_WORD | °C |  |
+| 245 | sensor | T1s modo vacaciones calor | U_WORD | °C |  |
+| 246 | sensor | T5s modo vacaciones ACS | U_WORD | °C |  |
+| 250 | sensor | Potencia IBH1 | U_WORD | W |  |
+| 251 | sensor | Potencia IBH2 | U_WORD | W |  |
+| 252 | sensor | Potencia TBH | U_WORD | W |  |
+| 255 | sensor | Secado suelo · días subida (t_DRYUP) | U_WORD |  |  |
+| 256 | sensor | Secado suelo · días pico (t_HIGHPEAK) | U_WORD |  |  |
+| 257 | sensor | Secado suelo · días bajada (t_DRYDOWN) | U_WORD |  |  |
+| 258 | sensor | Secado suelo · temperatura pico (t_DRYPEAK) | U_WORD |  |  |
+| 259 | sensor | Precalentamiento suelo · horas (t_ARSTH) | U_WORD |  |  |
+| 260 | sensor | T1s precalentamiento suelo | U_WORD | °C |  |
+| 261 | sensor | Curva frío Z1 · T1SetC1 | U_WORD | °C |  |
+| 262 | sensor | Curva frío Z1 · T1SetC2 | U_WORD | °C |  |
+| 263 | sensor | Curva frío Z1 · T4C1 | S_WORD | °C |  |
+| 264 | sensor | Curva frío Z1 · T4C2 | S_WORD | °C |  |
+| 265 | sensor | Curva calor Z1 · T1SetH1 | U_WORD | °C |  |
+| 266 | sensor | Curva calor Z1 · T1SetH2 | U_WORD | °C |  |
+| 267 | sensor | Curva calor Z1 · T4H1 | S_WORD | °C |  |
+| 268 | sensor | Curva calor Z1 · T4H2 | S_WORD | °C |  |
+| 269 | sensor | Nivel limitación potencia de entrada | U_WORD |  |  |
+| 270 | sensor | T4 renovación calor (t_T4_Fresh_H) | U_WORD mask 0x00FF | °C |  |
+| 270 | sensor | T4 renovación frío (t_T4_Fresh_C) | U_WORD mask 0xFF00 | °C |  |
+| 271 | sensor | Retardo bomba (t_Delay pump) | U_WORD |  |  |
 | 272 | sensor | Tipo de emisión (raw) | U_WORD |  |  |
 | 274 | sensor | Precio del gas | U_WORD |  |  |
 | 275 | sensor | Precio de la electricidad | U_WORD |  |  |

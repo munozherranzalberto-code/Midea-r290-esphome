@@ -9,7 +9,6 @@ Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290
 | Carpeta | Contenido |
 |---|---|
 | `esphome/midea-r290.yaml` | Paquete ESPHome reutilizable: ~175 registros (temperaturas, energía, COP, presiones, alarmas, consignas, modos…) |
-| `esphome/midea-r290-diagnostico.yaml` | Paquete opcional: volcado de los registros 130-145 para investigar |
 | `esphome/aerotermia-ejemplo.yaml` | Dispositivo de ejemplo (Seeed XIAO ESP32-C6) |
 | `homeassistant/packages/aerotermia_midea.yaml` | Códigos de error traducidos a texto y helpers para el blueprint |
 | `homeassistant/blueprints/automation/` | Blueprint: cortar la bomba de radiadores si el depósito de inercia está frío |
@@ -91,12 +90,10 @@ Si tienes una bomba de circulación propia (por ejemplo, un relé que mueve el a
 
 Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · Configuración avanzada.
 
-La sección *Bloque temporal* de Diagnóstico necesita el paquete opcional `midea-r290-diagnostico.yaml`. Si no lo usas, bórrala.
-
 ## Avisos
 
 - **Escribir registros cambia la configuración real de la unidad.** Los `number`, `select` y `switch` escriben en la bomba de calor. Úsalos con cabeza.
-- Los registros de *Parámetros avanzados 238-271* tienen la dirección deducida de la tabla del fabricante y vienen marcados como *probable, verificar*. Compruébalos con el mando cableado antes de fiarte.
+- Las direcciones siguen la tabla **V-H** del mando 120L. Si tu unidad usa otra revisión, compara antes los registros.
 - Sin kit solar térmico, Tsolar (reg 146) devuelve basura; por eso no se incluye.
 - Proyecto no oficial, sin relación con Midea. Úsalo bajo tu responsabilidad.
 

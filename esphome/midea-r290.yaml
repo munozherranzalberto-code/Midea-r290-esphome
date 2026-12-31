@@ -2,7 +2,7 @@
 #  Midea R290 (Nature Plus / M-Thermal R290) · Modbus RTU para ESPHome
 #  Paquete reutilizable: inclúyelo desde tu YAML con `packages:`.
 #  Bus RS-485 en los bornes H1 (-) / H2 (+) del módulo hidráulico, 9600 8N1.
-#  Mapa de registros: tabla Modbus Midea 0052003044313 V-G (V4.7).
+#  Mapa de registros: tabla Modbus Midea 0052003044313 V-H (mando cableado 120L, PDF en docs/).
 #
 #  Sustituciones que puedes redefinir en tu YAML principal:
 #    tx_pin, rx_pin   pines UART hacia el transceptor RS-485
@@ -359,7 +359,6 @@ sensor:
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
-    # Expuesto en crudo para poder verificar los bits altos en campo.
     on_value:
       - lambda: |-
           unsigned v = (unsigned) x;
@@ -376,7 +375,131 @@ sensor:
     value_type: U_WORD
     state_class: measurement
     entity_category: diagnostic
-    # La tabla no declara unidad para este punto. No asumas "%".
+    # Campo de bits: los bits se exponen como binary_sensor.
+
+  # -------------------------------------------------------------------
+  # ESTADO DE LA UNIDAD (130-146) — tabla V-H
+  # -------------------------------------------------------------------
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Versión software módulo hidráulico"
+    address: 130
+    register_type: holding
+    value_type: U_WORD
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Frecuencia objetivo compresor"
+    address: 132
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "Hz"
+    state_class: measurement
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Corriente bus DC"
+    address: 133
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 1
+    filters:
+      - multiply: 0.1
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Tensión bus DC"
+    address: 134
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    filters:
+      - multiply: 10
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Temperatura módulo TF"
+    address: 135
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "T1s calculada curva Z1"
+    address: 136
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    # 255 = sin curva climática activa
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "T1s calculada curva Z2"
+    address: 137
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Caudal de agua"
+    address: 138
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "m³/h"
+    device_class: volume_flow_rate
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Código límite corriente unidad exterior"
+    address: 139
+    register_type: holding
+    value_type: U_WORD
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Capacidad módulo hidráulico"
+    address: 140
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "kW"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: midea_medio
+    name: "Consumo eléctrico total (143-144)"
+    address: 143
+    register_type: holding
+    value_type: U_DWORD
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
+  - platform: modbus_controller
+    modbus_controller_id: midea_medio
+    name: "Energía producida total (145-146)"
+    address: 145
+    register_type: holding
+    value_type: U_DWORD
+    unit_of_measurement: "kWh"
+    device_class: energy
+    state_class: total_increasing
+    accuracy_decimals: 2
+    filters:
+      - multiply: 0.01
 
   # -------------------------------------------------------------------
   # ENERGÍA · CALEFACCIÓN (148-164)
@@ -996,7 +1119,7 @@ sensor:
     name: "T4 DHW máx"
     address: 215
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1004,7 +1127,7 @@ sensor:
     name: "T4 DHW mín"
     address: 216
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1028,7 +1151,7 @@ sensor:
     name: "T4 encendido TBH"
     address: 219
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1076,7 +1199,7 @@ sensor:
     name: "T4 máx curva frío"
     address: 226
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1084,7 +1207,7 @@ sensor:
     name: "T4 mín curva frío"
     address: 227
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1108,7 +1231,7 @@ sensor:
     name: "T4 máx curva calor"
     address: 231
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1116,7 +1239,7 @@ sensor:
     name: "T4 mín curva calor"
     address: 232
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1124,7 +1247,7 @@ sensor:
     name: "T4 encendido IBH"
     address: 233
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
@@ -1148,19 +1271,15 @@ sensor:
     name: "T4 encendido AHS"
     address: 237
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
-  # PARÁMETROS AVANZADOS (238-271) — CONFIANZA MEDIA/BAJA. En este
-  # tramo de la tabla del fabricante detecté que hay 28 direcciones
-  # para solo 27 nombres (hay un desajuste de uno en algún punto), así
-  # que a partir de aquí la dirección exacta de cada nombre puede estar
-  # desplazada. Los nombres están puestos en el orden que da la tabla,
-  # pero verifícalos contra el mando cableado antes de fiarte a ciegas.
+  # PARÁMETROS AVANZADOS (238-271) — direcciones según la tabla V-H
+  # (0052003044313), comprobadas con lecturas reales de las curvas.
   # -------------------------------------------------------------------
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "dT1 encendido AHS (probable, verificar)"
+    name: "dT1 encendido AHS"
     address: 238
     register_type: holding
     value_type: U_WORD
@@ -1168,7 +1287,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Retardo AHS (probable, verificar)"
+    name: "Retardo AHS"
     address: 240
     register_type: holding
     value_type: U_WORD
@@ -1176,7 +1295,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Duración máx. calentamiento ACS con bomba (probable, verificar)"
+    name: "Duración máx. calentamiento ACS con bomba"
     address: 241
     register_type: holding
     value_type: U_WORD
@@ -1184,7 +1303,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Duración limitada calentamiento ACS con bomba (probable, verificar)"
+    name: "Duración limitada calentamiento ACS con bomba"
     address: 242
     register_type: holding
     value_type: U_WORD
@@ -1192,23 +1311,23 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "T4 auto mín frío (probable, verificar)"
+    name: "T4 auto mín frío"
     address: 243
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "T4 auto máx calor (probable, verificar)"
+    name: "T4 auto máx calor"
     address: 244
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "T1s modo vacaciones calor (probable, verificar)"
+    name: "T1s modo vacaciones calor"
     address: 245
     register_type: holding
     value_type: U_WORD
@@ -1216,7 +1335,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "T5s modo vacaciones ACS (probable, verificar)"
+    name: "T5s modo vacaciones ACS"
     address: 246
     register_type: holding
     value_type: U_WORD
@@ -1224,7 +1343,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Potencia IBH1 (probable, verificar)"
+    name: "Potencia IBH1"
     address: 250
     register_type: holding
     value_type: U_WORD
@@ -1236,7 +1355,7 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Potencia IBH2 (probable, verificar)"
+    name: "Potencia IBH2"
     address: 251
     register_type: holding
     value_type: U_WORD
@@ -1248,7 +1367,7 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Potencia TBH (probable, verificar)"
+    name: "Potencia TBH"
     address: 252
     register_type: holding
     value_type: U_WORD
@@ -1260,42 +1379,42 @@ sensor:
 
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro modo seco 1 (probable t_DRYUP, verificar)"
+    name: "Secado suelo · días subida (t_DRYUP)"
     address: 255
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro modo seco 2 (probable t_HIGHPEAK, verificar)"
+    name: "Secado suelo · días pico (t_HIGHPEAK)"
     address: 256
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro modo seco 3 (probable t_DRYDOWN, verificar)"
+    name: "Secado suelo · días bajada (t_DRYDOWN)"
     address: 257
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro modo seco 4 (probable t_DRYPEAK, verificar)"
+    name: "Secado suelo · temperatura pico (t_DRYPEAK)"
     address: 258
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro modo seco 5 (probable t_ARSTH, verificar)"
+    name: "Precalentamiento suelo · horas (t_ARSTH)"
     address: 259
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "T1s precalentamiento suelo (probable, verificar)"
+    name: "T1s precalentamiento suelo"
     address: 260
     register_type: holding
     value_type: U_WORD
@@ -1303,14 +1422,15 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Nivel limitación potencia de entrada (probable, verificar)"
+    name: "Curva frío Z1 · T1SetC1"
     address: 261
     register_type: holding
     value_type: U_WORD
+    unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva frío Z1 · T1SetC1 (probable, verificar)"
+    name: "Curva frío Z1 · T1SetC2"
     address: 262
     register_type: holding
     value_type: U_WORD
@@ -1318,23 +1438,23 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva frío Z1 · T1SetC2 (probable, verificar)"
+    name: "Curva frío Z1 · T4C1"
     address: 263
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva frío Z1 · T4C1 (probable, verificar)"
+    name: "Curva frío Z1 · T4C2"
     address: 264
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva frío Z1 · T4C2 (probable, verificar)"
+    name: "Curva calor Z1 · T1SetH1"
     address: 265
     register_type: holding
     value_type: U_WORD
@@ -1342,7 +1462,7 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva calor Z1 · T1SetH1 (probable, verificar)"
+    name: "Curva calor Z1 · T1SetH2"
     address: 266
     register_type: holding
     value_type: U_WORD
@@ -1350,38 +1470,48 @@ sensor:
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva calor Z1 · T1SetH2 (probable, verificar)"
+    name: "Curva calor Z1 · T4H1"
     address: 267
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva calor Z1 · T4H1 (probable, verificar)"
+    name: "Curva calor Z1 · T4H2"
     address: 268
     register_type: holding
-    value_type: U_WORD
+    value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Curva calor Z1 · T4H2 (probable, verificar)"
+    name: "Nivel limitación potencia de entrada"
     address: 269
     register_type: holding
     value_type: U_WORD
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "T4 renovación frío (t_T4_Fresh_C)"
+    address: 270
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0xFF00
     unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Retardo bomba (probable t_Delay pump, verificar)"
+    name: "T4 renovación calor (t_T4_Fresh_H)"
     address: 270
     register_type: holding
     value_type: U_WORD
+    bitmask: 0x00FF
+    unit_of_measurement: "°C"
     entity_category: diagnostic
   - platform: modbus_controller
     modbus_controller_id: midea_lento
-    name: "Parámetro avanzado reg 271 (sin identificar)"
+    name: "Retardo bomba (t_Delay pump)"
     address: 271
     register_type: holding
     value_type: U_WORD
@@ -1505,89 +1635,161 @@ text_sensor:
 # =====================================================================
 binary_sensor:
 
-  # --- reg 128, bits bajos: TODOS VERIFICADOS CONTRA LA TABLA ---------
+  # --- reg 129, Load output (tabla V-H) ------------------------------
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "IBH1 resistencia circuito"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0001
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "IBH2 resistencia circuito"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0002
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "TBH resistencia ACS"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0004
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Bomba interna Pump_i"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0008
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "SV1 válvula 3 vías"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0010
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "SV2"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0020
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Bomba externa Pump_o"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0040
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Bomba recirculación ACS Pump_d"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0080
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Bomba zona 2 Pump_c"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x0100
 
-  # --- reg 128, bits altos: PENDIENTE DE VERIFICAR EN CAMPO -----------
-  # Por la disposición de la tabla, BIT12 = Alarm es coherente, pero
-  # desescarche / antihielo / retorno de aceite parecen vivir en el
-  # registro de estado ANTERIOR, no en el 128. Deja el sensor "Status
-  # bit 1 (reg 128)" arriba en el log y observa qué bit cambia durante
-  # el primer desescarche del invierno.
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "SV3"
+    address: 129
+    register_type: holding
+    bitmask: 0x0200
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Resistencia cárter"
+    address: 129
+    register_type: holding
+    bitmask: 0x0400
+
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Alarma"
-    address: 128
+    address: 129
     register_type: holding
     bitmask: 0x1000
 
   - platform: modbus_controller
     modbus_controller_id: midea
-    name: "Desescarche (sin verificar)"
-    address: 128
+    name: "Compresor en marcha"
+    address: 129
     register_type: holding
     bitmask: 0x2000
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Fuente auxiliar AHS"
+    address: 129
+    register_type: holding
+    bitmask: 0x4000
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Salida desescarche"
+    address: 129
+    register_type: holding
+    bitmask: 0x8000
+
+  # --- reg 128, Status bit 1 (tabla V-H) -----------------------------
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Desescarche"
+    address: 128
+    register_type: holding
+    bitmask: 0x0002
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Antihielo"
+    address: 128
+    register_type: holding
+    bitmask: 0x0004
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Retorno de aceite"
+    address: 128
+    register_type: holding
+    bitmask: 0x0008
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Encendido remoto válido"
+    address: 128
+    register_type: holding
+    bitmask: 0x0010
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Termostato ambiente calor (HT)"
+    address: 128
+    register_type: holding
+    bitmask: 0x0040
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Termostato ambiente frío (CL)"
+    address: 128
+    register_type: holding
+    bitmask: 0x0080
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Antihielo depósito ACS"
+    address: 128
+    register_type: holding
+    bitmask: 0x0200
 
   # --- reg 198, Status bit 3 -----------------------------------------
   - platform: modbus_controller

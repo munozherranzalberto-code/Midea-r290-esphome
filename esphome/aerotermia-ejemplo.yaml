@@ -48,7 +48,6 @@ packages:
     ref: main
     files:
       - esphome/midea-r290.yaml
-      # - esphome/midea-r290-diagnostico.yaml   # opcional, solo para investigar
     refresh: 1d
 
   # Opción B · copia local (descarga midea-r290.yaml junto a este archivo):
