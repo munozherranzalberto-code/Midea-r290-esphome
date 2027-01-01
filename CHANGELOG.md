@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.1.0 · 2027-01-01
+
+### Añadido
+
+- **Módulos opcionales** para activar según la instalación, y tabla V-H completa con todos activos:
+  - `midea-r290-zona2.yaml`: zona 2. Pasan aquí desde el paquete principal la consigna, el encendido, la curva, Tw2, Pump_c, T1s calculada Z2 y la curva personalizada 280-287.
+  - `midea-r290-solar.yaml`: Tsolar (141), función solar y Deltatsol (273), bits del kit solar.
+  - `midea-r290-cascada.yaml`: estado de las esclavas (142) y acumulados del sistema (152-157).
+  - `midea-r290-smartgrid.yaml`: señales SG1/SG2 (10), Smart grid habilitado y límite del compresor en tarifa cara (290).
+  - `midea-r290-parametros.yaml`: bits de configuración 210/211, antibloqueo SV1/SV4 (13) y TBHEnFunc (289).
+- `docs/registros.md` indica el módulo de cada registro.
+
+### ⚠️ Si usas zona 2
+
+Añade `esphome/midea-r290-zona2.yaml` a `files:`; si no, esas entidades desaparecen.
+
+
 ## v2.0.1 · 2027-01-01
 
 ### Corregido

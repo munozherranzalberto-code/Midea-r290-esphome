@@ -42,13 +42,20 @@ wifi:
 captive_portal:
 
 packages:
-  # Opción A · directamente desde GitHub (se actualiza solo):
+  # Opción A · directamente desde GitHub.
+  # Deja el paquete principal y descomenta los módulos de lo que tengas.
   midea:
     url: https://github.com/munozherranzalberto-code/Midea-r290-esphome
-    ref: v2.0.1                # o main para ir siempre a lo último
+    ref: v2.1.0                # o main para ir siempre a lo último
     files:
-      - esphome/midea-r290.yaml
+      - esphome/midea-r290.yaml              # obligatorio: todo lo común
+      # - esphome/midea-r290-zona2.yaml      # instalación bizona
+      # - esphome/midea-r290-solar.yaml      # kit solar térmico
+      # - esphome/midea-r290-cascada.yaml    # varias unidades en cascada
+      # - esphome/midea-r290-smartgrid.yaml  # SG Ready / EVU / tarifas
+      # - esphome/midea-r290-parametros.yaml # ver la configuración del mando
     refresh: 1d
 
-  # Opción B · copia local (descarga midea-r290.yaml junto a este archivo):
+  # Opción B · copia local (descarga los archivos junto a este):
   # midea: !include midea-r290.yaml
+  # midea_zona2: !include midea-r290-zona2.yaml

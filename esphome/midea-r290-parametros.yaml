@@ -1,0 +1,242 @@
+# =====================================================================
+#  MÓDULO OPCIONAL · Parámetros de configuración
+#  Bits de configuración 210/211 (funciones habilitadas), antibloqueo de
+#  SV1/SV4 y TBHEnFunc (289). Solo lectura: sirve para ver cómo está
+#  configurada la unidad desde el mando.
+#  Requiere el paquete principal midea-r290.yaml.
+#  Si tu unidad no tiene algún registro, verás "exception: 2" en los logs
+#  para ese registro; el resto sigue funcionando.
+# =====================================================================
+
+sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "t_antilock SV1 y SV4"
+    address: 13
+    register_type: holding
+    value_type: U_WORD
+    reuse_previous_range: false
+    unit_of_measurement: "s"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Parameter setting 1 (raw)"
+    address: 210
+    register_type: holding
+    value_type: U_WORD
+    reuse_previous_range: false
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Parameter setting 2 (raw)"
+    address: 211
+    register_type: holding
+    value_type: U_WORD
+    reuse_previous_range: false
+    entity_category: diagnostic
+
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Prioridad ACS"
+    address: 210
+    register_type: holding
+    reuse_previous_range: false
+    bitmask: 0x0001
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Termostato ambiente doble zona"
+    address: 210
+    register_type: holding
+    bitmask: 0x0002
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Termostato ambiente fija modo"
+    address: 210
+    register_type: holding
+    bitmask: 0x0004
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función termostato ambiente"
+    address: 210
+    register_type: holding
+    bitmask: 0x0008
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función temperatura ambiente"
+    address: 210
+    register_type: holding
+    bitmask: 0x0010
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Modo silencioso Pump_i habilitado"
+    address: 210
+    register_type: holding
+    bitmask: 0x0020
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "T1s calor alta temperatura"
+    address: 210
+    register_type: holding
+    bitmask: 0x0040
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Calefacción habilitada"
+    address: 210
+    register_type: holding
+    bitmask: 0x0080
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "T1s frío alta temperatura"
+    address: 210
+    register_type: holding
+    bitmask: 0x0100
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Refrigeración habilitada"
+    address: 210
+    register_type: holding
+    bitmask: 0x0200
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Desinfección con Pump_d"
+    address: 210
+    register_type: holding
+    bitmask: 0x0400
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Prioridad ACS habilitada"
+    address: 210
+    register_type: holding
+    bitmask: 0x0800
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Pump_d habilitada"
+    address: 210
+    register_type: holding
+    bitmask: 0x1000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Desinfección habilitada"
+    address: 210
+    register_type: holding
+    bitmask: 0x2000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función Tbt habilitada"
+    address: 211
+    register_type: holding
+    reuse_previous_range: false
+    bitmask: 0x0002
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Doble zona habilitada"
+    address: 211
+    register_type: holding
+    bitmask: 0x0008
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Zona 2 calor alta temperatura"
+    address: 211
+    register_type: holding
+    bitmask: 0x0010
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Zona 2 frío alta temperatura"
+    address: 211
+    register_type: holding
+    bitmask: 0x0020
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "M1M2 controla TBH"
+    address: 211
+    register_type: holding
+    bitmask: 0x0100
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Tubería F ≥ 10 m"
+    address: 211
+    register_type: holding
+    bitmask: 0x0800
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función Tbt1 habilitada"
+    address: 211
+    register_type: holding
+    bitmask: 0x1000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "T1T2 por RT o Ta_PCB"
+    address: 211
+    register_type: holding
+    bitmask: 0x2000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "M1M2 AHS habilitado"
+    address: 211
+    register_type: holding
+    bitmask: 0x4000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función ACS habilitada"
+    address: 211
+    register_type: holding
+    bitmask: 0x8000
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función TBH habilitada (TBHEnFunc)"
+    address: 289
+    register_type: holding
+    reuse_previous_range: false
+    bitmask: 0x0001
+    entity_category: diagnostic

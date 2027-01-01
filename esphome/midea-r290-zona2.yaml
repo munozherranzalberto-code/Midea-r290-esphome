@@ -1,0 +1,158 @@
+# =====================================================================
+#  MÓDULO OPCIONAL · Zona 2 (instalaciones bizona)
+#  Consigna, encendido y curva de la zona 2, Tw2, Pump_c y curva personalizada.
+#  Requiere el paquete principal midea-r290.yaml.
+#  Si tu unidad no tiene algún registro, verás "exception: 2" en los logs
+#  para ese registro; el resto sigue funcionando.
+# =====================================================================
+
+sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Tw2 zona 2"
+    address: 111
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    filters:
+      - lambda: |-
+          if (x == 127.0f || x == 255.0f || x == 32767.0f) return NAN;
+          return x * ${temp_scale};
+    # Nota tabla: si Tw2 no está disponible, la unidad devuelve 25.
+    # En instalaciones monozona es normal leer 25 fijo.
+
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "T1s calculada curva Z2"
+    address: 137
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    device_class: temperature
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T1SetC1"
+    address: 280
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T1SetC2"
+    address: 281
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T4C1"
+    address: 282
+    register_type: holding
+    reuse_previous_range: false
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T4C2"
+    address: 283
+    register_type: holding
+    reuse_previous_range: false
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T1SetH1"
+    address: 284
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T1SetH2"
+    address: 285
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T4H1"
+    address: 286
+    register_type: holding
+    reuse_previous_range: false
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T4H2"
+    address: 287
+    register_type: holding
+    reuse_previous_range: false
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Bomba zona 2 Pump_c"
+    address: 129
+    register_type: holding
+    bitmask: 0x0100
+
+number:
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Consigna T1s zona 2"
+    address: 12
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    min_value: 12
+    max_value: 60          # máximo real del equipo (R290 Nature Plus 14 kW)
+    step: 1
+    multiply: ${mult_t1s}
+
+select:
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Curva climática zona 2"
+    address: 19
+    value_type: U_WORD
+    optionsmap:
+      "Curva 1": 1
+      "Curva 2": 2
+      "Curva 3": 3
+      "Curva 4": 4
+      "Curva 5": 5
+      "Curva 6": 6
+      "Curva 7": 7
+      "Curva 8": 8
+      "Curva 9": 9
+
+switch:
+  - platform: modbus_controller
+    modbus_controller_id: midea
+    name: "Zona 2 (agua)"
+    register_type: holding
+    address: 14
+    bitmask: 1

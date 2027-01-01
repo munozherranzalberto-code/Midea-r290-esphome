@@ -1,0 +1,63 @@
+# =====================================================================
+#  MÓDULO OPCIONAL · Kit solar térmico
+#  Temperatura del panel (Tsolar), función solar y Deltatsol.
+#  Requiere el paquete principal midea-r290.yaml.
+#  Si tu unidad no tiene algún registro, verás "exception: 2" en los logs
+#  para ese registro; el resto sigue funcionando.
+# =====================================================================
+
+sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función solar"
+    address: 273
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    bitmask: 0x00FF
+    entity_category: diagnostic
+    # 0: no · 1: solar + bomba de calor · 2: solo solar
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Deltatsol"
+    address: 273
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0xFF00
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Tsolar panel solar"
+    address: 141
+    register_type: holding
+    value_type: S_WORD
+    reuse_previous_range: false
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    entity_category: diagnostic
+    filters:
+      - lambda: |-
+          if (x == 127.0f || x == 255.0f || x == 32767.0f) return NAN;
+          return x * ${temp_scale};
+
+binary_sensor:
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Kit solar habilitado"
+    address: 211
+    register_type: holding
+    reuse_previous_range: false
+    bitmask: 0x0200
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Control solar por SL1L2"
+    address: 211
+    register_type: holding
+    bitmask: 0x0400
+    entity_category: diagnostic

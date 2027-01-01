@@ -1165,3 +1165,105 @@ views:
         name: Función solar
       - entity: sensor.aerotermia_deltatsol
         name: Deltatsol
+  - type: grid
+    cards:
+    - type: heading
+      heading: Módulos opcionales
+      heading_style: title
+      icon: mdi:puzzle-outline
+    - type: markdown
+      content: Solo tienen datos si activas el módulo correspondiente en ESPHome.
+    - type: entities
+      title: Módulo solar
+      state_color: true
+      entities:
+      - entity: sensor.aerotermia_tsolar_panel_solar
+        name: Tsolar panel solar
+      - entity: binary_sensor.aerotermia_kit_solar_habilitado
+        name: Kit solar habilitado
+      - entity: binary_sensor.aerotermia_control_solar_por_sl1l2
+        name: Control solar por SL1L2
+    - type: entities
+      title: Módulo cascada
+      state_color: true
+      entities:
+      - entity: sensor.aerotermia_estado_unidades_esclavas_raw
+        name: Estado unidades esclavas (raw)
+      - entity: sensor.aerotermia_energia_calefaccion_sistema_cascada
+        name: Energía calefacción sistema (cascada)
+      - entity: sensor.aerotermia_energia_renovable_sistema_cascada
+        name: Energía renovable sistema (cascada)
+      - entity: sensor.aerotermia_consumo_electrico_sistema_cascada
+        name: Consumo eléctrico sistema (cascada)
+    - type: entities
+      title: Módulo Smart Grid
+      state_color: true
+      entities:
+      - entity: sensor.aerotermia_limite_compresor_tarifa_cara
+        name: Límite compresor tarifa cara
+      - entity: binary_sensor.aerotermia_senal_sg1_sg_ready
+        name: Señal SG1 (SG Ready)
+      - entity: binary_sensor.aerotermia_senal_sg2_evu
+        name: Señal SG2 (EVU)
+      - entity: binary_sensor.aerotermia_smart_grid_habilitado
+        name: Smart grid habilitado
+    - type: entities
+      title: Módulo parámetros del mando
+      state_color: true
+      entities:
+      - entity: sensor.aerotermia_t_antilock_sv1_y_sv4
+        name: t_antilock SV1 y SV4
+      - entity: sensor.aerotermia_parameter_setting_1_raw
+        name: Parameter setting 1 (raw)
+      - entity: sensor.aerotermia_parameter_setting_2_raw
+        name: Parameter setting 2 (raw)
+      - entity: binary_sensor.aerotermia_prioridad_acs
+        name: Prioridad ACS
+      - entity: binary_sensor.aerotermia_termostato_ambiente_doble_zona
+        name: Termostato ambiente doble zona
+      - entity: binary_sensor.aerotermia_termostato_ambiente_fija_modo
+        name: Termostato ambiente fija modo
+      - entity: binary_sensor.aerotermia_funcion_termostato_ambiente
+        name: Función termostato ambiente
+      - entity: binary_sensor.aerotermia_funcion_temperatura_ambiente
+        name: Función temperatura ambiente
+      - entity: binary_sensor.aerotermia_modo_silencioso_pump_i_habilitado
+        name: Modo silencioso Pump_i habilitado
+      - entity: binary_sensor.aerotermia_t1s_calor_alta_temperatura
+        name: T1s calor alta temperatura
+      - entity: binary_sensor.aerotermia_calefaccion_habilitada
+        name: Calefacción habilitada
+      - entity: binary_sensor.aerotermia_t1s_frio_alta_temperatura
+        name: T1s frío alta temperatura
+      - entity: binary_sensor.aerotermia_refrigeracion_habilitada
+        name: Refrigeración habilitada
+      - entity: binary_sensor.aerotermia_desinfeccion_con_pump_d
+        name: Desinfección con Pump_d
+      - entity: binary_sensor.aerotermia_prioridad_acs_habilitada
+        name: Prioridad ACS habilitada
+      - entity: binary_sensor.aerotermia_pump_d_habilitada
+        name: Pump_d habilitada
+      - entity: binary_sensor.aerotermia_desinfeccion_habilitada
+        name: Desinfección habilitada
+      - entity: binary_sensor.aerotermia_funcion_tbt_habilitada
+        name: Función Tbt habilitada
+      - entity: binary_sensor.aerotermia_doble_zona_habilitada
+        name: Doble zona habilitada
+      - entity: binary_sensor.aerotermia_zona_2_calor_alta_temperatura
+        name: Zona 2 calor alta temperatura
+      - entity: binary_sensor.aerotermia_zona_2_frio_alta_temperatura
+        name: Zona 2 frío alta temperatura
+      - entity: binary_sensor.aerotermia_m1m2_controla_tbh
+        name: M1M2 controla TBH
+      - entity: binary_sensor.aerotermia_tuberia_f_10_m
+        name: Tubería F ≥ 10 m
+      - entity: binary_sensor.aerotermia_funcion_tbt1_habilitada
+        name: Función Tbt1 habilitada
+      - entity: binary_sensor.aerotermia_t1t2_por_rt_o_ta_pcb
+        name: T1T2 por RT o Ta_PCB
+      - entity: binary_sensor.aerotermia_m1m2_ahs_habilitado
+        name: M1M2 AHS habilitado
+      - entity: binary_sensor.aerotermia_funcion_acs_habilitada
+        name: Función ACS habilitada
+      - entity: binary_sensor.aerotermia_funcion_tbh_habilitada_tbhenfunc
+        name: Función TBH habilitada (TBHEnFunc)
