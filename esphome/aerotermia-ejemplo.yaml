@@ -46,7 +46,7 @@ packages:
   # Deja el paquete principal y descomenta los módulos de lo que tengas.
   midea:
     url: https://github.com/munozherranzalberto-code/Midea-r290-esphome
-    ref: v2.1.0                # o main para ir siempre a lo último
+    ref: v2.2.0                # o main para ir siempre a lo último
     files:
       - esphome/midea-r290.yaml              # obligatorio: todo lo común
       # - esphome/midea-r290-zona2.yaml      # instalación bizona

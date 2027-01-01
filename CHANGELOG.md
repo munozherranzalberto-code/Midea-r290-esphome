@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.2.0 · 2027-01-01
+
+### Añadido
+
+- **Instalador web** ([enlace](https://munozherranzalberto-code.github.io/Midea-r290-esphome/)): se pulsa *Instalar* con el ESP32 conectado por USB, se elige la wifi y Home Assistant lo detecta. Placas: Seeed XIAO ESP32-C6 y ESP32 DevKit.
+- `firmware/`: configuraciones listas para instalar, con `dashboard_import` para adoptarlas en el dashboard de ESPHome.
+- GitHub Actions compila el firmware en cada versión y publica el instalador en GitHub Pages.
+
+
 ## v2.1.0 · 2027-01-01
 
 ### Añadido

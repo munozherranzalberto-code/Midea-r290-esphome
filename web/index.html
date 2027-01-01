@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar · Midea R290 ESPHome</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: light dark; --accent: #03a9f4; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 42rem; margin: 0 auto; padding: 1.5rem; line-height: 1.55; }
+    h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+    .sub { opacity: .75; margin-top: 0; }
+    .board { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 12px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .board h2 { font-size: 1.1rem; margin: 0 0 .25rem; }
+    .board p { margin: .25rem 0 .75rem; font-size: .95rem; }
+    esp-web-install-button button[slot="activate"] { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+    ol li { margin: .35rem 0; }
+    code { font-size: .9em; }
+    .note { font-size: .9rem; opacity: .8; }
+    hr { border: 0; border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); margin: 2rem 0; }
+  </style>
+</head>
+<body>
+  <h1>Midea R290 · ESPHome</h1>
+  <p class="sub">Instalador para aerotermias Midea con mando cableado <strong>120L</strong> (Nature, Nature Plus y marcas fabricadas por Midea).</p>
+
+  <ol>
+    <li>Conecta el ESP32 al ordenador por USB. Usa Chrome o Edge.</li>
+    <li>Pulsa <strong>Instalar</strong> en tu placa y elige el puerto.</li>
+    <li>Cuando termine, elige tu wifi y escribe la contraseña.</li>
+    <li>Home Assistant detectará <strong>aerotermia</strong>: pulsa <em>Configurar</em>.</li>
+  </ol>
+
+  <div class="board">
+    <h2>Seeed XIAO ESP32-C6</h2>
+    <p>TX <code>GPIO16</code> (D6) → DI · RX <code>GPIO17</code> (D7) ← RO</p>
+    <esp-web-install-button manifest="xiao-esp32c6/manifest.json">
+      <button slot="activate">Instalar</button>
+      <span slot="unsupported">Tu navegador no admite la instalación por USB. Usa Chrome o Edge en un ordenador.</span>
+      <span slot="not-allowed">La instalación por USB necesita HTTPS.</span>
+    </esp-web-install-button>
+  </div>
+
+  <div class="board">
+    <h2>ESP32 DevKit (ESP32 clásico)</h2>
+    <p>TX <code>GPIO17</code> → DI · RX <code>GPIO16</code> ← RO</p>
+    <esp-web-install-button manifest="esp32/manifest.json">
+      <button slot="activate">Instalar</button>
+      <span slot="unsupported">Tu navegador no admite la instalación por USB. Usa Chrome o Edge en un ordenador.</span>
+      <span slot="not-allowed">La instalación por USB necesita HTTPS.</span>
+    </esp-web-install-button>
+  </div>
+
+  <p class="note">Bus RS-485: A (+) → H2 y B (−) → H1 del mando/módulo hidráulico, 9600 8N1, esclavo 1. El firmware incluye todos los módulos; si tu unidad no tiene algún registro, verás <code>exception: 2</code> en los logs y el resto funciona igual. Para ajustar pines o módulos, adopta el dispositivo en el dashboard de ESPHome y edita su configuración.</p>
+  <p class="note">¿Dudas? Abre un <a href="https://github.com/munozherranzalberto-code/Midea-r290-esphome/issues">issue</a>. Proyecto no oficial, sin relación con Midea.</p>
+
+  <hr>
+
+  <h2>English</h2>
+  <ol>
+    <li>Plug the ESP32 into your computer over USB (Chrome or Edge).</li>
+    <li>Click <strong>Instalar</strong> (Install) for your board and pick the port.</li>
+    <li>When it finishes, choose your Wi-Fi network and enter the password.</li>
+    <li>Home Assistant will discover <strong>aerotermia</strong>: click <em>Configure</em>.</li>
+  </ol>
+  <p class="note">Questions? Open an <a href="https://github.com/munozherranzalberto-code/Midea-r290-esphome/issues">issue</a>. Unofficial project, not affiliated with Midea.</p>
+</body>
+</html>

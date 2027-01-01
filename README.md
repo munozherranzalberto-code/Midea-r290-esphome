@@ -10,6 +10,7 @@ Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290
 |---|---|
 | `esphome/midea-r290.yaml` | Paquete ESPHome principal: todo lo común (temperaturas, caudal, energía, COP, presiones, alarmas, consignas, modos…) |
 | `esphome/midea-r290-*.yaml` | Módulos opcionales según tu instalación: zona 2, solar, cascada, Smart Grid, parámetros |
+| `firmware/` y `web/` | Firmware listo para instalar y página del instalador web (los publica GitHub Actions) |
 | `esphome/aerotermia-ejemplo.yaml` | Dispositivo de ejemplo (Seeed XIAO ESP32-C6) |
 | `homeassistant/packages/aerotermia_midea.yaml` | Códigos de error traducidos a texto y helpers para el blueprint |
 | `homeassistant/blueprints/automation/` | Blueprint: cortar la bomba de radiadores si el depósito de inercia está frío |
@@ -60,12 +61,25 @@ Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu u
 
 ## Instalación
 
-### 1. ESPHome
+### Opción rápida: pulsar e instalar
+
+Si tienes una **Seeed XIAO ESP32-C6** o un **ESP32 DevKit** y una aerotermia Midea con mando cableado **120L**:
+
+1. Abre el **[instalador web](https://munozherranzalberto-code.github.io/Midea-r290-esphome/)** en Chrome o Edge.
+2. Conecta el ESP32 por USB y pulsa **Instalar**.
+3. Elige tu wifi al terminar.
+4. En Home Assistant, pulsa **Configurar** cuando aparezca *aerotermia*.
+
+El firmware incluye el paquete principal y todos los módulos. Para cambiar pines o módulos, adopta el dispositivo en el dashboard de ESPHome: se crea una configuración que apunta a este repositorio y puedes editarla.
+
+Después sigue con los pasos 2-4 (paquete de Home Assistant, blueprint y panel).
+
+### 1. ESPHome (configuración manual)
 
 1. Copia `esphome/aerotermia-ejemplo.yaml` a tu carpeta de ESPHome.
 2. Crea los secretos indicados en `esphome/secrets.example.yaml`.
 3. Ajusta los pines en `substitutions` si no usas la XIAO ESP32-C6.
-4. El bloque `packages` ya apunta a este repositorio. Para que no cambie sin avisar, fija una versión con `ref: v2.1.0` en lugar de `ref: main`. Si prefieres no depender de GitHub, usa la opción B (copia local).
+4. El bloque `packages` ya apunta a este repositorio. Para que no cambie sin avisar, fija una versión con `ref: v2.2.0` en lugar de `ref: main`. Si prefieres no depender de GitHub, usa la opción B (copia local).
 5. Compila, flashea y adopta el dispositivo en Home Assistant.
 
 Deja el nombre `aerotermia`: así las entidades quedan como `sensor.aerotermia_*` y el panel y el paquete funcionan sin tocar nada.
@@ -156,9 +170,11 @@ MIT. Ver [LICENSE](LICENSE).
 
 ## English summary
 
+**One-click install:** open the [web installer](https://munozherranzalberto-code.github.io/Midea-r290-esphome/) (Chrome/Edge), plug the ESP32 over USB and press *Instalar*.
+
 Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-Thermal R290) using **ESPHome over Modbus RTU** (RS-485, 9600 8N1, slave 1, terminals H1/H2).
 
-- `esphome/midea-r290.yaml`: reusable ESPHome package with ~200 registers. Include it through `packages:` (remote GitHub package, pin `ref: v2.1.0`, or local copy) and set `tx_pin` / `rx_pin`. Polling: 8 s / 20 s / 30 s.
+- `esphome/midea-r290.yaml`: reusable ESPHome package with ~200 registers. Include it through `packages:` (remote GitHub package, pin `ref: v2.2.0`, or local copy) and set `tx_pin` / `rx_pin`. Polling: 8 s / 20 s / 30 s.
 - `esphome/midea-r290-*.yaml`: optional modules, enable the ones matching your installation: `zona2` (dual zone), `solar` (solar thermal kit), `cascada` (cascade), `smartgrid` (SG Ready / EVU / tariffs), `parametros` (controller configuration bits). With all of them you get the full V-H table.
 - `homeassistant/packages/`: error codes decoded to text, plus the helpers used by the blueprint.
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.

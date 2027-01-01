@@ -1,0 +1,75 @@
+name: Firmware e instalador web
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compilar ${{ matrix.id }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: xiao-esp32c6
+            file: firmware/midea-r290-xiao-esp32c6.yaml
+          - id: esp32
+            file: firmware/midea-r290-esp32.yaml
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar con ESPHome
+        uses: esphome/build-action@v7
+        id: esphome-build
+        with:
+          yaml-file: ${{ matrix.file }}
+          version: 2026.12.3
+
+      - name: Preparar salida
+        run: |
+          mkdir -p output
+          mv "${{ steps.esphome-build.outputs.name }}" "output/${{ matrix.id }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.id }}
+          path: output
+
+  pages:
+    name: Publicar instalador
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: firmware-*
+          merge-multiple: true
+          path: public
+
+      - name: Añadir la página
+        run: cp web/index.html public/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - uses: actions/deploy-pages@v4
+        id: deployment

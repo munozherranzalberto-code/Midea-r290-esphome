@@ -1,0 +1,58 @@
+# =====================================================================
+#  Firmware listo para instalar · Midea R290 (mando cableado 120L)
+#  Placa: Seeed XIAO ESP32-C6
+#  TX GPIO16 -> DI del transceptor RS-485 · RX GPIO17 <- RO
+#
+#  Lo compila GitHub Actions y se instala desde la web del proyecto.
+#  Incluye el paquete principal y todos los módulos opcionales.
+# =====================================================================
+
+substitutions:
+  name: aerotermia
+  friendly_name: Aerotermia
+  tx_pin: GPIO16
+  rx_pin: GPIO17
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: munozherranzalberto-code.midea-r290
+    version: "2.2.0"
+
+esp32:
+  variant: esp32c6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+  level: INFO
+
+# Sin clave: al adoptarlo en el dashboard de ESPHome se genera una propia.
+api:
+
+ota:
+  - platform: esphome
+
+# Wifi: se configura desde el instalador web (Improv por USB) o, si no,
+# desde el punto de acceso "aerotermia" que crea el propio ESP32.
+wifi:
+  ap:
+    ssid: aerotermia
+
+captive_portal:
+
+improv_serial:
+
+dashboard_import:
+  package_import_url: github://munozherranzalberto-code/Midea-r290-esphome/firmware/midea-r290-xiao-esp32c6.yaml@main
+  import_full_config: false
+
+packages:
+  midea: !include ../esphome/midea-r290.yaml
+  midea_zona2: !include ../esphome/midea-r290-zona2.yaml
+  midea_solar: !include ../esphome/midea-r290-solar.yaml
+  midea_cascada: !include ../esphome/midea-r290-cascada.yaml
+  midea_smartgrid: !include ../esphome/midea-r290-smartgrid.yaml
+  midea_parametros: !include ../esphome/midea-r290-parametros.yaml
