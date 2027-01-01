@@ -185,5 +185,5 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 270 | sensor | T4 renovación frío (t_T4_Fresh_C) | U_WORD mask 0xFF00 | °C |  |
 | 271 | sensor | Retardo bomba (t_Delay pump) | U_WORD |  |  |
 | 272 | sensor | Tipo de emisión (raw) | U_WORD |  |  |
-| 274 | sensor | Precio del gas | U_WORD |  |  |
-| 275 | sensor | Precio de la electricidad | U_WORD |  |  |
+| 275 | sensor | Precio del gas | U_WORD |  |  |
+| 276 | sensor | Precio de la electricidad | U_WORD |  |  |

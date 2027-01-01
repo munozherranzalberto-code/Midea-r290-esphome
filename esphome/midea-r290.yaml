@@ -1516,8 +1516,7 @@ sensor:
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
-  # TIPO DE EMISIÓN Y COSTES (272-277) — confianza alta, bloque propio
-  # con formato claro en la tabla.
+  # TIPO DE EMISIÓN Y COSTES (272-276) — tabla V-H
   # -------------------------------------------------------------------
   - platform: modbus_controller
     modbus_controller_id: midea_lento
@@ -1532,7 +1531,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Precio del gas"
-    address: 274
+    address: 275
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
@@ -1542,7 +1541,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Precio de la electricidad"
-    address: 275
+    address: 276
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
