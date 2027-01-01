@@ -1,8 +1,15 @@
 name: Firmware e instalador web
 
+# Se publica desde main (GitHub Pages solo admite despliegues desde la
+# rama por defecto). Se recompila cuando cambia el firmware o la web.
 on:
   push:
-    tags: ["v*"]
+    branches: [main]
+    paths:
+      - "esphome/**"
+      - "firmware/**"
+      - "web/**"
+      - ".github/workflows/firmware.yml"
   workflow_dispatch:
 
 permissions:
@@ -12,7 +19,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
