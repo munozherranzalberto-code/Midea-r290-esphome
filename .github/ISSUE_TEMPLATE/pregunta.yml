@@ -1,0 +1,15 @@
+name: 💬 Pregunta / Question
+description: Cualquier duda sobre la instalación o el uso
+labels: [pregunta]
+body:
+  - type: textarea
+    id: duda
+    attributes:
+      label: Tu duda / Your question
+    validations:
+      required: true
+  - type: input
+    id: modelo
+    attributes:
+      label: Modelo de aerotermia / Heat pump model
+      placeholder: "Midea R290 Nature Plus 14 kW"

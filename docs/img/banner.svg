@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#00c2a8"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" rx="28" fill="url(#g)"/>
+  <circle cx="1130" cy="60" r="220" fill="url(#w)"/>
+  <circle cx="1040" cy="380" r="160" fill="#fff" fill-opacity=".06"/>
+  <g transform="translate(92 118)" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 70 82 0l82 70"/><path d="M20 60v104h124V60"/>
+    <path d="M82 78c15 17 23 30 23 42a23 23 0 0 1-46 0c0-12 8-25 23-42Z"/>
+  </g>
+  <text x="300" y="175" fill="#fff" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="64" font-weight="700">Midea R290 · ESPHome</text>
+  <text x="302" y="232" fill="#fff" fill-opacity=".92" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30">Aerotermia en Home Assistant por Modbus, local y sin nube</text>
+  <g font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="600">
+    <rect x="300" y="268" width="196" height="46" rx="23" fill="#fff" fill-opacity=".2"/><text x="398" y="298" fill="#fff" text-anchor="middle">Nature · Nature Plus</text>
+    <rect x="510" y="268" width="176" height="46" rx="23" fill="#fff" fill-opacity=".2"/><text x="598" y="298" fill="#fff" text-anchor="middle">Mando 120L</text>
+    <rect x="700" y="268" width="210" height="46" rx="23" fill="#fff" fill-opacity=".2"/><text x="805" y="298" fill="#fff" text-anchor="middle">Instalar en 1 clic</text>
+  </g>
+</svg>

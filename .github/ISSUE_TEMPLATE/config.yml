@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ⚡ Instalador web / Web installer
+    url: https://munozherranzalberto-code.github.io/Midea-r290-esphome/
+    about: Instala el firmware en 1 clic.

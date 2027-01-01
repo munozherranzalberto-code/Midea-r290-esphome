@@ -1,0 +1,34 @@
+name: 🐞 Algo no funciona / Bug
+description: Un sensor no lee, da valores raros o falla la instalación
+labels: [bug]
+body:
+  - type: input
+    id: modelo
+    attributes:
+      label: Modelo de aerotermia / Heat pump model
+      placeholder: "Midea R290 Nature Plus 14 kW, monofásica, 1 zona"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión del paquete / Package version
+      placeholder: "v2.2.0"
+  - type: dropdown
+    id: placa
+    attributes:
+      label: Placa / Board
+      options: [Seeed XIAO ESP32-C6, ESP32 DevKit, Otra / Other]
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué pasa / What happens
+      description: Qué esperabas y qué ves. / What you expected and what you see.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs del ESP32 / ESP32 logs
+      description: Sobre todo las líneas con "modbus" o "exception".
+      render: text

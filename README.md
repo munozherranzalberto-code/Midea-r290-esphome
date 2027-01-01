@@ -1,10 +1,33 @@
-# Midea R290 · ESPHome + Home Assistant
+<p align="center"><img src="docs/img/banner.svg" alt="Midea R290 · ESPHome" width="100%"></p>
 
-Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290) en Home Assistant mediante **ESPHome y Modbus RTU** (RS-485). Sin nube y sin pasarelas de pago.
+<p align="center">
+  <a href="https://github.com/munozherranzalberto-code/Midea-r290-esphome/releases"><img src="https://img.shields.io/github/v/release/munozherranzalberto-code/Midea-r290-esphome?style=flat-square&color=0a84ff" alt="Versión"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/munozherranzalberto-code/Midea-r290-esphome?style=flat-square" alt="Licencia MIT"></a>
+  <img src="https://img.shields.io/badge/ESPHome-2026.12-000?style=flat-square&logo=esphome" alt="ESPHome">
+  <img src="https://img.shields.io/badge/Home%20Assistant-listo-41BDF5?style=flat-square&logo=homeassistant&logoColor=white" alt="Home Assistant">
+  <a href="https://github.com/munozherranzalberto-code/Midea-r290-esphome/stargazers"><img src="https://img.shields.io/github/stars/munozherranzalberto-code/Midea-r290-esphome?style=flat-square&color=f5a623" alt="Estrellas"></a>
+</p>
 
-*English summary at the bottom.*
+<p align="center">
+  <a href="https://munozherranzalberto-code.github.io/Midea-r290-esphome/"><img src="https://img.shields.io/badge/⚡_Instalar_en_1_clic-0a84ff?style=for-the-badge" alt="Instalar en 1 clic"></a>
+</p>
 
-## Qué incluye
+Integración **local** de la aerotermia **Midea R290** (Nature / Nature Plus / M-Thermal) en Home Assistant mediante **ESPHome y Modbus RTU** (RS-485). Sin nube, sin pasarelas de pago y con el mando cableado **120L** que ya tienes.
+
+*[English summary at the bottom](#english-summary).*
+
+## ✨ Qué consigues
+
+- 🌡️ **Todo a la vista:** temperaturas, caudal, presiones, frecuencia del compresor, PWM de la bomba, alarmas con su texto.
+- ⚡ **Energía y rendimiento:** potencia y consumo instantáneos, acumulados y COP/SCOP de calefacción, ACS y refrigeración.
+- 🎛️ **Control:** encendido por zonas, modo, consignas, curvas climáticas, ACS forzada, modo silencioso.
+- 🧩 **Por módulos:** zona 2, kit solar, cascada, Smart Grid; activa solo lo que tengas.
+- 🖱️ **Instalar en 1 clic** desde el navegador y **panel listo** sin HACS.
+- 🔁 Lecturas cada 8-30 s, sin depender de internet.
+
+> ⭐ Si te resulta útil, **dale una estrella**: ayuda a que otros lo encuentren.
+
+## 📦 Qué incluye
 
 | Carpeta | Contenido |
 |---|---|
@@ -21,7 +44,7 @@ Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290
 
 Probado en una **Midea R290 Nature Plus 14 kW monofásica** con módulo hidráulico monozona y depósito de inercia.
 
-## Compatibilidad
+## ✅ Compatibilidad
 
 El mapa de registros es el del **mando cableado Midea 120L** (tabla *0052003044313*). Esa tabla es común a muchas aerotermias fabricadas por Midea, también de otras marcas (Clivet, Immergas…).
 
@@ -41,7 +64,7 @@ Requisitos:
 - El Modbus lo da el **mando cableado** por H1/H2: tiene que estar conectado.
 - La dirección esclava es la de *HMI Address for BMS* (menú FOR SERVICEMAN).
 
-## Hardware
+## 🔌 Hardware
 
 - Un ESP32 cualquiera. El ejemplo usa una **Seeed XIAO ESP32-C6**.
 - Un transceptor **RS-485 a TTL de 3,3 V**. Lo más cómodo es uno con control de dirección automático; si usas un MAX485 con DE/RE, mira `flow_control_pin` en el paquete.
@@ -59,7 +82,7 @@ ESP32 RX (GPIO17 / D7) ◄── RO  │ transceptor RS-485
 
 Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu unidad antes de conectar nada. Si ves errores de CRC, invierte A/B o revisa la masa.
 
-## Instalación
+## 🚀 Instalación
 
 ### Opción rápida: pulsar e instalar
 
@@ -139,14 +162,14 @@ Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · C
 
 Si tu dispositivo ESPHome no se llama `aerotermia`, sustituye `aerotermia_` por el prefijo de tus entidades antes de pegarlo.
 
-## Solución de problemas
+## 🛠️ Solución de problemas
 
 - **Un grupo entero de sensores sale *unknown*.** El paquete pide los registros seguidos en una sola petición. Si tu unidad no tiene alguno, responde con *exception 2* y se pierde toda la petición. En los logs del ESP32 verás `Modbus error function code: 0x3 register NNN exception: 2`: el registro NNN es el inicio de la petición que falla. Los registros 273-288 ya van en peticiones separadas; si alguno falla en tu unidad, bórralo del paquete. En la Nature Plus 14 kW monozona no existen el 289 ni el 290 (módulos `smartgrid` y `parametros`).
 - **Errores de CRC o *timeouts*.** Invierte A/B, revisa la masa común o, con un MAX485, configura `flow_control_pin`.
 - **No responde nada.** Comprueba que el mando cableado está conectado y la dirección *HMI Address for BMS*.
 - **Temperaturas ×10 o /10.** Revisa la escala de temperaturas (registro 189).
 
-## Avisos
+## ⚠️ Avisos
 
 - **Escribir registros cambia la configuración real de la unidad.** Los `number`, `select` y `switch` escriben en la bomba de calor. Úsalos con cabeza.
 - Las direcciones siguen la tabla **V-H** del mando 120L. Si tu unidad usa otra revisión, compara antes los registros.
@@ -154,19 +177,19 @@ Si tu dispositivo ESPHome no se llama `aerotermia`, sustituye `aerotermia_` por 
 - La tabla es genérica: no todos los registros existen en todos los modelos (segundo circuito, zona 2, solar…).
 - Proyecto no oficial, sin relación con Midea. Úsalo bajo tu responsabilidad.
 
-## Contribuir
+## 🤝 Contribuir
 
 Si tienes otro modelo o potencia (4-16 kW, trifásica, bizona…), abre un *issue* o un *pull request* con las lecturas que te difieran y los registros que tu unidad no admita (*exception 2* en los logs).
 
-## Créditos
+## 🙌 Créditos
 
 Proyecto de [@munozherranzalberto-code](https://github.com/munozherranzalberto-code), hecho con la ayuda de conocidos que han aportado pruebas, ideas y conocimientos, y con la asistencia de [Claude](https://claude.ai) (Anthropic) para el código y la documentación.
 
-## ¿Dudas?
+## 💬 ¿Dudas?
 
 Si tienes cualquier duda, pregunta sin problema: abre un [*issue*](https://github.com/munozherranzalberto-code/Midea-r290-esphome/issues) y te respondo en cuanto pueda.
 
-## Licencia
+## 📄 Licencia
 
 MIT. Ver [LICENSE](LICENSE).
 
