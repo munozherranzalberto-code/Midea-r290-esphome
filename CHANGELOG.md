@@ -8,6 +8,10 @@
 - `firmware/`: configuraciones listas para instalar, con `dashboard_import` para adoptarlas en el dashboard de ESPHome.
 - GitHub Actions compila el firmware en cada versión y publica el instalador en GitHub Pages.
 
+### Cambiado
+
+- El panel ya no necesita HACS: las gráficas de `mini-graph-card` pasan a la tarjeta nativa de historial. Instrucciones más cortas, con botón para abrir la pantalla de paneles.
+
 
 ## v2.1.0 · 2027-01-01
 

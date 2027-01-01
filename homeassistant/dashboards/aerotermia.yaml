@@ -1,5 +1,6 @@
-# Panel Aerotermia Midea R290 · pégalo en: Panel > editar > ⋮ > Editor de configuración en bruto
-# Requiere: mini-graph-card (HACS)
+# Panel Aerotermia Midea R290 · solo tarjetas nativas de Home Assistant.
+# Pégalo en: panel nuevo → Editar → ⋮ → Editor de configuración en bruto.
+# Requiere el dispositivo ESPHome llamado "aerotermia".
 views:
 - title: Resumen
   path: resumen
@@ -156,51 +157,30 @@ views:
       icon: mdi:water-boiler-alert
       features:
       - type: select-options
-    - type: custom:mini-graph-card
-      name: Depósito ACS · 24 h
+    - type: history-graph
+      title: Depósito ACS · 24 h
+      hours_to_show: 24
       entities:
       - entity: sensor.aerotermia_t5_deposito_acs
         name: T5
-        color: '#4a90d9'
       - entity: number.aerotermia_consigna_t5s_acs
         name: Consigna
-        color: '#888888'
-        show_line: true
-        show_points: false
-      hours_to_show: 24
-      points_per_hour: 4
-      line_width: 2
-      smoothing: true
-      show:
-        fill: fade
-        extrema: true
-        average: true
   - type: grid
     cards:
     - type: heading
       heading: Circuito hidráulico
       heading_style: title
       icon: mdi:pipe
-    - type: custom:mini-graph-card
-      name: Impulsión / retorno
+    - type: history-graph
+      title: Impulsión / retorno
+      hours_to_show: 12
       entities:
       - entity: sensor.aerotermia_tw_out_salida_phe
         name: Tw_out
-        color: '#d64545'
       - entity: sensor.aerotermia_tw_in_entrada_phe
         name: Tw_in
-        color: '#4a90d9'
       - entity: sensor.aerotermia_delta_t_phe
         name: ΔT
-        color: '#e0a030'
-        y_axis: secondary
-      hours_to_show: 12
-      points_per_hour: 6
-      line_width: 2
-      smoothing: true
-      show:
-        fill: false
-        extrema: true
     - type: tile
       entity: sensor.aerotermia_delta_t_phe
       name: ΔT intercambiador
@@ -387,22 +367,14 @@ views:
       - entity: sensor.aerotermia_cop_acs_acumulado
         name: COP medio
         icon: mdi:chart-donut
-    - type: custom:mini-graph-card
-      name: Potencia ACS · térmica vs eléctrica
+    - type: history-graph
+      title: Potencia ACS · térmica vs eléctrica
+      hours_to_show: 24
       entities:
       - entity: sensor.aerotermia_potencia_acs_instantanea
         name: Térmica
-        color: '#d64545'
       - entity: sensor.aerotermia_consumo_electrico_acs_instantaneo
         name: Eléctrica
-        color: '#4a90d9'
-      hours_to_show: 24
-      points_per_hour: 6
-      line_width: 2
-      smoothing: true
-      show:
-        fill: fade
-        average: true
   - type: grid
     cards:
     - type: heading
@@ -460,39 +432,22 @@ views:
       - entity: sensor.aerotermia_scop_calefaccion_acumulado
         name: SCOP estacional
         icon: mdi:chart-donut
-    - type: custom:mini-graph-card
-      name: COP vs temperatura exterior
+    - type: history-graph
+      title: COP vs temperatura exterior
+      hours_to_show: 72
       entities:
       - entity: sensor.aerotermia_cop_instantaneo_real
         name: COP
-        color: '#4c9a52'
       - entity: sensor.aerotermia_t4_exterior
         name: T4 exterior
-        color: '#888888'
-        y_axis: secondary
-      hours_to_show: 72
-      points_per_hour: 2
-      line_width: 2
-      smoothing: true
-      show:
-        fill: false
-        extrema: true
-    - type: custom:mini-graph-card
-      name: Potencia calefacción · térmica vs eléctrica
+    - type: history-graph
+      title: Potencia calefacción · térmica vs eléctrica
+      hours_to_show: 24
       entities:
       - entity: sensor.aerotermia_potencia_calorifica_instantanea
         name: Térmica
-        color: '#d64545'
       - entity: sensor.aerotermia_consumo_electrico_calefaccion_instantaneo
         name: Eléctrica
-        color: '#4a90d9'
-      hours_to_show: 24
-      points_per_hour: 6
-      line_width: 2
-      smoothing: true
-      show:
-        fill: fade
-        average: true
   - type: grid
     cards:
     - type: heading
@@ -550,22 +505,14 @@ views:
       - entity: sensor.aerotermia_eer_refrigeracion_acumulado
         name: EER medio
         icon: mdi:chart-donut
-    - type: custom:mini-graph-card
-      name: Potencia refrigeración · frigorífica vs eléctrica
+    - type: history-graph
+      title: Potencia refrigeración · frigorífica vs eléctrica
+      hours_to_show: 24
       entities:
       - entity: sensor.aerotermia_potencia_frigorifica_instantanea
         name: Frigorífica
-        color: '#4a90d9'
       - entity: sensor.aerotermia_consumo_electrico_refrigeracion_instantaneo
         name: Eléctrica
-        color: '#d64545'
-      hours_to_show: 24
-      points_per_hour: 6
-      line_width: 2
-      smoothing: true
-      show:
-        fill: fade
-        average: true
   - type: grid
     cards:
     - type: heading
@@ -633,42 +580,28 @@ views:
           red: 0
           yellow: 250
           green: 400
-    - type: custom:mini-graph-card
-      name: Presiones · 12 h
+    - type: history-graph
+      title: Presiones · 12 h
+      hours_to_show: 12
       entities:
       - entity: sensor.aerotermia_p1_alta_presion
         name: P1 alta
-        color: '#d64545'
       - entity: sensor.aerotermia_p2_baja_presion
         name: P2 baja
-        color: '#4a90d9'
-      hours_to_show: 12
-      points_per_hour: 6
-      line_width: 2
-      show:
-        fill: false
-        extrema: true
   - type: grid
     cards:
     - type: heading
       heading: Temperaturas del ciclo
       heading_style: title
       icon: mdi:thermometer-lines
-    - type: custom:mini-graph-card
-      name: Compresor
+    - type: history-graph
+      title: Compresor
+      hours_to_show: 12
       entities:
       - entity: sensor.aerotermia_tp_descarga_compresor
         name: Tp descarga
-        color: '#d64545'
       - entity: sensor.aerotermia_th_aspiracion_compresor
         name: Th aspiración
-        color: '#4a90d9'
-      hours_to_show: 12
-      points_per_hour: 6
-      line_width: 2
-      show:
-        fill: false
-        extrema: true
     - type: tile
       entity: sensor.aerotermia_t3_condensador
       name: T3 condensador
@@ -695,21 +628,14 @@ views:
       entity: sensor.aerotermia_apertura_exv1
       name: Válvula expansión EXV1
       icon: mdi:valve-open
-    - type: custom:mini-graph-card
-      name: EXV1 vs frecuencia
+    - type: history-graph
+      title: EXV1 vs frecuencia
+      hours_to_show: 12
       entities:
       - entity: sensor.aerotermia_apertura_exv1
         name: EXV1
-        color: '#7a5fbf'
       - entity: sensor.aerotermia_frecuencia_compresor
         name: Frecuencia
-        color: '#e0a030'
-        y_axis: secondary
-      hours_to_show: 12
-      points_per_hour: 6
-      line_width: 2
-      show:
-        fill: false
     - type: tile
       entity: sensor.aerotermia_tension_odu
       name: Tensión ODU
@@ -781,10 +707,10 @@ views:
         state: 'on'
       card:
         type: markdown
-        content: |-
-          ## Alarma activa
+        content: '## Alarma activa
 
-          Consulta el código de la tabla de errores 1 combinándolo con el registro 188 (tabla 2).
+
+          Consulta el código de la tabla de errores 1 combinándolo con el registro 188 (tabla 2).'
   - type: grid
     cards:
     - type: heading

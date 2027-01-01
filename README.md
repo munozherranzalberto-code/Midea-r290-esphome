@@ -129,11 +129,15 @@ Si tienes una bomba de circulación propia (por ejemplo, un relé que mueve el a
 
 ### 4. Panel
 
-1. Instala **mini-graph-card** desde HACS.
-2. Crea un panel nuevo, ábrelo y entra en **Editar → ⋮ → Editor de configuración en bruto**.
-3. Pega el contenido de `homeassistant/dashboards/aerotermia.yaml`.
+No necesita nada de HACS: solo usa tarjetas de Home Assistant.
+
+1. [![Abrir paneles](https://my.home-assistant.io/badges/lovelace_dashboards.svg)](https://my.home-assistant.io/redirect/lovelace_dashboards/) → **Añadir panel** → **Nuevo panel desde cero** → ábrelo.
+2. **Editar** (lápiz) → **⋮** → **Editor de configuración en bruto**.
+3. Borra lo que haya y pega el contenido de [`aerotermia.yaml`](https://raw.githubusercontent.com/munozherranzalberto-code/Midea-r290-esphome/main/homeassistant/dashboards/aerotermia.yaml). **Guardar.**
 
 Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · Configuración avanzada.
+
+Si tu dispositivo ESPHome no se llama `aerotermia`, sustituye `aerotermia_` por el prefijo de tus entidades antes de pegarlo.
 
 ## Solución de problemas
 
@@ -178,7 +182,7 @@ Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-
 - `esphome/midea-r290-*.yaml`: optional modules, enable the ones matching your installation: `zona2` (dual zone), `solar` (solar thermal kit), `cascada` (cascade), `smartgrid` (SG Ready / EVU / tariffs), `parametros` (controller configuration bits). With all of them you get the full V-H table.
 - `homeassistant/packages/`: error codes decoded to text, plus the helpers used by the blueprint.
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
-- `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).
+- `homeassistant/dashboards/`: full 6-view dashboard, native cards only (no HACS). Create an empty dashboard, open the raw configuration editor and paste the file.
 
 Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Follows table revision V-H (Nature Plus); revision V-G is for the Nature. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.
 
