@@ -69,8 +69,21 @@ jobs:
           merge-multiple: true
           path: public
 
-      - name: Añadir la página
-        run: cp web/index.html public/index.html
+      - name: Añadir la página y completar los manifiestos
+        run: |
+          cp web/index.html public/index.html
+          python3 - <<'PY'
+          import json, pathlib
+          for f in pathlib.Path("public").glob("*/manifest.json"):
+              m = json.loads(f.read_text())
+              if "builds" not in m:
+                  m = {"name": "Midea R290 · " + f.parent.name,
+                       "version": m.get("version", "2.2.0"),
+                       "new_install_prompt_erase": True,
+                       "builds": [m]}
+              f.write_text(json.dumps(m, indent=2))
+              print(f, "->", [b["chipFamily"] for b in m["builds"]])
+          PY
 
       - uses: actions/configure-pages@v5
 
