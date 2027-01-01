@@ -106,16 +106,17 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 184 | sensor | Potencia renovable ACS instantánea | U_WORD | kW |  |
 | 185 | sensor | Consumo eléctrico ACS instantáneo | U_WORD | kW |  |
 | 186 | sensor | COP ACS instantáneo | U_WORD |  |  |
+| 187 | sensor | Versión protocolo Modbus | U_WORD |  |  |
 | 188 | sensor | Código de error extendido | U_WORD |  |  |
 | 189 | sensor | Status bit 2 (reg 189) | U_WORD |  |  |
-| 190 | sensor | Versión protocolo Modbus | U_WORD |  |  |
-| 191 | sensor | Submodelo hidráulico | U_WORD |  |  |
-| 192 | sensor | TL tubería refrigerante ODU | S_WORD | °C |  |
-| 193 | sensor | Pump_i PWM | U_WORD | % |  |
-| 194 | sensor | T9i entrada segundo PHE | U_WORD | °C |  |
-| 195 | sensor | T9o salida segundo PHE | U_WORD | °C |  |
-| 196 | sensor | Apertura EXV2 | U_WORD | P |  |
-| 197 | sensor | Apertura EXV3 | U_WORD | P |  |
+| 190 | sensor | Submodelo hidráulico | U_WORD |  |  |
+| 191 | sensor | TL tubería refrigerante ODU | S_WORD | °C |  |
+| 192 | sensor | Pump_i PWM | U_WORD | % |  |
+| 193 | sensor | T9i entrada segundo PHE | U_WORD | °C |  |
+| 194 | sensor | T9o salida segundo PHE | U_WORD | °C |  |
+| 195 | sensor | Apertura EXV2 | U_WORD | P |  |
+| 196 | sensor | Apertura EXV3 | U_WORD | P |  |
+| 197 | sensor | Velocidad ventilador 2 | U_WORD | rpm |  |
 | 198 | sensor | Status bit 3 (reg 198) | U_WORD |  |  |
 | 198 | binary_sensor | Operación refrigeración | mask 0x0008 |  |  |
 | 198 | binary_sensor | Operación calefacción | mask 0x0010 |  |  |

@@ -831,28 +831,27 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Versión protocolo Modbus"
-    address: 190
+    address: 187
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
-    # una unidad real devuelve 4. Verifica contra el mando antes de escalarlo.
+    # Formato: 29 = V2.9
 
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Submodelo hidráulico"
-    address: 191
+    address: 190
     register_type: holding
     value_type: U_WORD
     entity_category: diagnostic
-    # es Nature PLUS, no Nature a secas -> probablemente la tabla de
-    # submodelos tiene un rango distinto para PLUS que no está reflejado
-    # aquí. Una Nature Plus 14 kW real devuelve 35.
-    # Pendiente de contrastar con la tabla específica de PLUS si la tienes.
+    # 0 R32-P · 1 Aqua · 2 C-R32-P · 3 R290-A · 4 R290-N · 5 C-R290-A
+    # 6 C-R290-N · 7 R32-A · 8 C-R32-A · 9 R290-M · 10 R32-H · 11 piscina
+    # 12 Clivet-R290-M · 13 R454C · 14 R290-P · 15 Clivet-R454C
 
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "TL tubería refrigerante ODU"
-    address: 192
+    address: 191
     register_type: holding
     value_type: S_WORD
     unit_of_measurement: "°C"
@@ -864,7 +863,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea
     name: "Pump_i PWM"
-    address: 193
+    address: 192
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "%"
@@ -1025,14 +1024,14 @@ sensor:
     update_interval: 20s
 
   # -------------------------------------------------------------------
-  # SEGUNDO CIRCUITO / SEGUNDO PHE (194-197) — probablemente no aplica a
+  # SEGUNDO CIRCUITO / SEGUNDO PHE (193-197) — probablemente no aplica a
   # módulos hidráulicos monozona. Se añaden solo para confirmarlo: si
   # devuelven inválido/basura, ya sabes que no están presentes.
   # -------------------------------------------------------------------
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "T9i entrada segundo PHE"
-    address: 194
+    address: 193
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
@@ -1047,7 +1046,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "T9o salida segundo PHE"
-    address: 195
+    address: 194
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "°C"
@@ -1062,7 +1061,7 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Apertura EXV2"
-    address: 196
+    address: 195
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "P"
@@ -1070,10 +1069,19 @@ sensor:
   - platform: modbus_controller
     modbus_controller_id: midea_lento
     name: "Apertura EXV3"
-    address: 197
+    address: 196
     register_type: holding
     value_type: U_WORD
     unit_of_measurement: "P"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Velocidad ventilador 2"
+    address: 197
+    register_type: holding
+    reuse_previous_range: false
+    value_type: U_WORD
+    unit_of_measurement: "rpm"
     entity_category: diagnostic
   # LÍMITES DE CONSIGNA TAS (205-206) — mismo patrón que T1s/T5s.
   # -------------------------------------------------------------------
@@ -1537,6 +1545,7 @@ sensor:
     name: "Precio del gas"
     address: 275
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     entity_category: diagnostic
     filters:
@@ -1547,6 +1556,7 @@ sensor:
     name: "Precio de la electricidad"
     address: 276
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     entity_category: diagnostic
     filters:
@@ -1561,6 +1571,7 @@ sensor:
     name: "Función solar"
     address: 273
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     bitmask: 0x00FF
     entity_category: diagnostic
@@ -1579,6 +1590,7 @@ sensor:
     name: "Resistencia SETHEATER máx"
     address: 277
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     bitmask: 0xFF00
     unit_of_measurement: "°C"
@@ -1597,6 +1609,7 @@ sensor:
     name: "Señal SIGHEATER máx"
     address: 278
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     bitmask: 0xFF00
     unit_of_measurement: "V"
@@ -1615,6 +1628,7 @@ sensor:
     name: "Antibloqueo válvula t2 (t2_Antilock SV)"
     address: 279
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "s"
     entity_category: diagnostic
@@ -1623,6 +1637,7 @@ sensor:
     name: "Curva frío Z2 · T1SetC1"
     address: 280
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1655,6 +1670,7 @@ sensor:
     name: "Curva calor Z2 · T1SetH1"
     address: 284
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1687,6 +1703,7 @@ sensor:
     name: "Ajuste Ta (Ta_adj)"
     address: 288
     register_type: holding
+    reuse_previous_range: false
     value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1695,6 +1712,7 @@ sensor:
     name: "Límite compresor tarifa cara"
     address: 290
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "kW"
     device_class: power
@@ -1950,6 +1968,7 @@ binary_sensor:
     name: "Conmutación AHS por PDC (EnSwitchPDC)"
     address: 274
     register_type: holding
+    reuse_previous_range: false
     bitmask: 0x0001
     entity_category: diagnostic
 
@@ -1958,6 +1977,7 @@ binary_sensor:
     name: "Función TBH habilitada (TBHEnFunc)"
     address: 289
     register_type: holding
+    reuse_previous_range: false
     bitmask: 0x0001
     entity_category: diagnostic
 
