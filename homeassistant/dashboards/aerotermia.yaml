@@ -1128,3 +1128,44 @@ views:
         name: T4 renovación frío
       - entity: sensor.aerotermia_t4_renovacion_calor_t_t4_fresh_h
         name: T4 renovación calor
+    - type: entities
+      title: Zona 2, resistencia y límites (273-290)
+      entities:
+      - entity: sensor.aerotermia_curva_calor_z2_t1seth1
+        name: Curva calor Z2 · T1SetH1
+      - entity: sensor.aerotermia_curva_calor_z2_t1seth2
+        name: Curva calor Z2 · T1SetH2
+      - entity: sensor.aerotermia_curva_calor_z2_t4h1
+        name: Curva calor Z2 · T4H1
+      - entity: sensor.aerotermia_curva_calor_z2_t4h2
+        name: Curva calor Z2 · T4H2
+      - entity: sensor.aerotermia_curva_frio_z2_t1setc1
+        name: Curva frío Z2 · T1SetC1
+      - entity: sensor.aerotermia_curva_frio_z2_t1setc2
+        name: Curva frío Z2 · T1SetC2
+      - entity: sensor.aerotermia_curva_frio_z2_t4c1
+        name: Curva frío Z2 · T4C1
+      - entity: sensor.aerotermia_curva_frio_z2_t4c2
+        name: Curva frío Z2 · T4C2
+      - entity: sensor.aerotermia_ajuste_ta_ta_adj
+        name: Ajuste Ta
+      - entity: sensor.aerotermia_limite_compresor_tarifa_cara
+        name: Límite compresor tarifa cara
+      - entity: binary_sensor.aerotermia_funcion_tbh_habilitada_tbhenfunc
+        name: Función TBH
+      - entity: binary_sensor.aerotermia_conmutacion_ahs_por_pdc_enswitchpdc
+        name: Conmutación AHS por PDC
+      - entity: sensor.aerotermia_resistencia_setheater_max
+        name: SETHEATER máx
+      - entity: sensor.aerotermia_resistencia_setheater_min
+        name: SETHEATER mín
+      - entity: sensor.aerotermia_senal_sigheater_max
+        name: SIGHEATER máx
+      - entity: sensor.aerotermia_senal_sigheater_min
+        name: SIGHEATER mín
+      - entity: sensor.aerotermia_antibloqueo_valvula_t2_t2_antilock_sv
+        name: Antibloqueo válvula t2
+      - entity: sensor.aerotermia_funcion_solar
+        name: Función solar
+      - entity: sensor.aerotermia_deltatsol
+        name: Deltatsol

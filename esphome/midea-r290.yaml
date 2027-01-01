@@ -1548,6 +1548,156 @@ sensor:
     filters:
       - multiply: 0.01
 
+  # -------------------------------------------------------------------
+  # SOLAR, RESISTENCIA, ZONA 2 Y LÍMITES (273-290) — tabla V-H
+  # 291-294 reservados.
+  # -------------------------------------------------------------------
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función solar"
+    address: 273
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0x00FF
+    entity_category: diagnostic
+    # 0: no · 1: solar + bomba de calor · 2: solo solar
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Deltatsol"
+    address: 273
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0xFF00
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Resistencia SETHEATER máx"
+    address: 277
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0xFF00
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Resistencia SETHEATER mín"
+    address: 277
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0x00FF
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Señal SIGHEATER máx"
+    address: 278
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0xFF00
+    unit_of_measurement: "V"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Señal SIGHEATER mín"
+    address: 278
+    register_type: holding
+    value_type: U_WORD
+    bitmask: 0x00FF
+    unit_of_measurement: "V"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Antibloqueo válvula t2 (t2_Antilock SV)"
+    address: 279
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "s"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T1SetC1"
+    address: 280
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T1SetC2"
+    address: 281
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T4C1"
+    address: 282
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva frío Z2 · T4C2"
+    address: 283
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T1SetH1"
+    address: 284
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T1SetH2"
+    address: 285
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T4H1"
+    address: 286
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Curva calor Z2 · T4H2"
+    address: 287
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Ajuste Ta (Ta_adj)"
+    address: 288
+    register_type: holding
+    value_type: S_WORD
+    unit_of_measurement: "°C"
+    entity_category: diagnostic
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Límite compresor tarifa cara"
+    address: 290
+    register_type: holding
+    value_type: U_WORD
+    unit_of_measurement: "kW"
+    device_class: power
+    entity_category: diagnostic
+    filters:
+      - multiply: 0.1
+
 # =====================================================================
 # TEXT SENSORS
 # =====================================================================
@@ -1789,6 +1939,23 @@ binary_sensor:
     address: 128
     register_type: holding
     bitmask: 0x0200
+
+  # --- reg 274 / 289 (tabla V-H) -------------------------------------
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Conmutación AHS por PDC (EnSwitchPDC)"
+    address: 274
+    register_type: holding
+    bitmask: 0x0001
+    entity_category: diagnostic
+
+  - platform: modbus_controller
+    modbus_controller_id: midea_lento
+    name: "Función TBH habilitada (TBHEnFunc)"
+    address: 289
+    register_type: holding
+    bitmask: 0x0001
+    entity_category: diagnostic
 
   # --- reg 198, Status bit 3 -----------------------------------------
   - platform: modbus_controller

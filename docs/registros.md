@@ -185,5 +185,24 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 270 | sensor | T4 renovación frío (t_T4_Fresh_C) | U_WORD mask 0xFF00 | °C |  |
 | 271 | sensor | Retardo bomba (t_Delay pump) | U_WORD |  |  |
 | 272 | sensor | Tipo de emisión (raw) | U_WORD |  |  |
+| 273 | sensor | Función solar | U_WORD mask 0x00FF |  |  |
+| 273 | sensor | Deltatsol | U_WORD mask 0xFF00 | °C |  |
+| 274 | binary_sensor | Conmutación AHS por PDC (EnSwitchPDC) | mask 0x0001 |  |  |
 | 275 | sensor | Precio del gas | U_WORD |  |  |
 | 276 | sensor | Precio de la electricidad | U_WORD |  |  |
+| 277 | sensor | Resistencia SETHEATER mín | U_WORD mask 0x00FF | °C |  |
+| 277 | sensor | Resistencia SETHEATER máx | U_WORD mask 0xFF00 | °C |  |
+| 278 | sensor | Señal SIGHEATER mín | U_WORD mask 0x00FF | V |  |
+| 278 | sensor | Señal SIGHEATER máx | U_WORD mask 0xFF00 | V |  |
+| 279 | sensor | Antibloqueo válvula t2 (t2_Antilock SV) | U_WORD | s |  |
+| 280 | sensor | Curva frío Z2 · T1SetC1 | U_WORD | °C |  |
+| 281 | sensor | Curva frío Z2 · T1SetC2 | U_WORD | °C |  |
+| 282 | sensor | Curva frío Z2 · T4C1 | S_WORD | °C |  |
+| 283 | sensor | Curva frío Z2 · T4C2 | S_WORD | °C |  |
+| 284 | sensor | Curva calor Z2 · T1SetH1 | U_WORD | °C |  |
+| 285 | sensor | Curva calor Z2 · T1SetH2 | U_WORD | °C |  |
+| 286 | sensor | Curva calor Z2 · T4H1 | S_WORD | °C |  |
+| 287 | sensor | Curva calor Z2 · T4H2 | S_WORD | °C |  |
+| 288 | sensor | Ajuste Ta (Ta_adj) | S_WORD | °C |  |
+| 289 | binary_sensor | Función TBH habilitada (TBHEnFunc) | mask 0x0001 |  |  |
+| 290 | sensor | Límite compresor tarifa cara | U_WORD | kW |  |
