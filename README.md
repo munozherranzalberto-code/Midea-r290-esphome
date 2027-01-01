@@ -129,6 +129,10 @@ Si tienes otro modelo o potencia (4-16 kW, trifásica, bizona…), abre un *issu
 
 Proyecto de [@munozherranzalberto-code](https://github.com/munozherranzalberto-code), hecho con la ayuda de conocidos que han aportado pruebas, ideas y conocimientos, y con la asistencia de [Claude](https://claude.ai) (Anthropic) para el código y la documentación.
 
+## ¿Dudas?
+
+Si tienes cualquier duda, pregunta sin problema: abre un [*issue*](https://github.com/munozherranzalberto-code/Midea-r290-esphome/issues) y te respondo en cuanto pueda.
+
 ## Licencia
 
 MIT. Ver [LICENSE](LICENSE).
@@ -144,4 +148,8 @@ Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
 - `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).
 
-Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Follows table revision V-H (Nature Plus); revision V-G is for the Nature. Tested on a Nature Plus 14 kW, single phase. Built by @munozherranzalberto-code with help from friends and assistance from Claude (Anthropic). Unofficial project, use at your own risk.
+Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Follows table revision V-H (Nature Plus); revision V-G is for the Nature. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.
+
+**Credits.** Built by [@munozherranzalberto-code](https://github.com/munozherranzalberto-code) with help from friends who contributed testing, ideas and know-how, and with assistance from [Claude](https://claude.ai) (Anthropic) for the code and documentation.
+
+**Questions?** Feel free to ask: open an [issue](https://github.com/munozherranzalberto-code/Midea-r290-esphome/issues) and I will answer as soon as I can.
