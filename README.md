@@ -20,7 +20,20 @@ Probado en una **Midea R290 Nature Plus 14 kW monofásica** con módulo hidrául
 
 ## Compatibilidad
 
-El mapa de registros es el del **mando cableado Midea 120L** (tabla *0052003044313*, incluida en [`docs/`](docs/120L-modbus-mapping-0052003044313-V-H.pdf); [fuente oficial](https://www.emhbt.com/content/dam/functional-site/emhbt/manual/m-thermal/r290-nature/modbus-mapping-table-120l/120L-modbus-mapping-0052003044313-V-H.pdf)). Esa tabla es común a muchas aerotermias fabricadas por Midea, también de otras marcas (Clivet, Immergas…), así que el paquete debería funcionar en ellas. Compara antes los registros con la tabla de tu unidad.
+El mapa de registros es el del **mando cableado Midea 120L** (tabla *0052003044313*). Esa tabla es común a muchas aerotermias fabricadas por Midea, también de otras marcas (Clivet, Immergas…).
+
+Midea publica dos revisiones de la tabla:
+
+- **V-G**: para la **Midea R290 Nature**.
+- **V-H**: para la **Midea R290 Nature Plus**. Es la que sigue este paquete ([PDF en `docs/`](docs/120L-modbus-mapping-0052003044313-V-H.pdf), [fuente oficial](https://www.emhbt.com/content/dam/functional-site/emhbt/manual/m-thermal/r290-nature/modbus-mapping-table-120l/120L-modbus-mapping-0052003044313-V-H.pdf)).
+
+Con una Nature (no Plus), compara antes los registros con la tabla V-G. Las primeras versiones de este paquete se hicieron a partir de la V-G y tenían estos desajustes en una Nature Plus:
+
+- Bombas, válvulas y resistencias: reg **129** en V-H (se leían del 128).
+- Parámetros 261-271 y precios de gas/electricidad: desplazados un registro.
+- Registros 130-146 y 273-290: identificados en V-H.
+
+Requisitos:
 
 - El Modbus lo da el **mando cableado** por H1/H2: tiene que estar conectado.
 - La dirección esclava es la de *HMI Address for BMS* (menú FOR SERVICEMAN).
@@ -54,6 +67,8 @@ Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu u
 5. Compila, flashea y adopta el dispositivo en Home Assistant.
 
 Deja el nombre `aerotermia`: así las entidades quedan como `sensor.aerotermia_*` y el panel y el paquete funcionan sin tocar nada.
+
+> **Frecuencia de lectura.** Estado cada 8 s, energías cada 20 s y parámetros cada 30 s. Se cambian con las sustituciones `intervalo_rapido`, `intervalo_medio` e `intervalo_lento`.
 
 > **Escala de temperaturas.** Lee el registro 189 (sensor *Status bit 2*). Si su BIT8 = 1, tu unidad trabaja en décimas: cambia las sustituciones a `temp_scale: "0.1"`, `mult_t1s: "2"`, `mult_tas: "2"`, `mult_t5s: "10"`.
 
@@ -116,4 +131,4 @@ Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
 - `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).
 
-Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.
+Register map: Midea **120L wired controller** Modbus table 0052003044313 (PDF in `docs/`), shared by many Midea-built heat pumps. Entity names and documentation are in Spanish. Follows table revision V-H (Nature Plus); revision V-G is for the Nature. Tested on a Nature Plus 14 kW, single phase. Unofficial project, use at your own risk.

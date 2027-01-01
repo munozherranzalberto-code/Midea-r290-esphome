@@ -2,7 +2,7 @@
 #  Midea R290 (Nature Plus / M-Thermal R290) · Modbus RTU para ESPHome
 #  Paquete reutilizable: inclúyelo desde tu YAML con `packages:`.
 #  Bus RS-485 en los bornes H1 (-) / H2 (+) del módulo hidráulico, 9600 8N1.
-#  Mapa de registros: tabla Modbus Midea 0052003044313 V-H (mando cableado 120L, PDF en docs/).
+#  Mapa de registros: tabla Modbus Midea 0052003044313 V-H (mando cableado 120L, Nature Plus; la V-G es para la Nature).
 #
 #  Sustituciones que puedes redefinir en tu YAML principal:
 #    tx_pin, rx_pin   pines UART hacia el transceptor RS-485
@@ -22,6 +22,10 @@ substitutions:
   mult_t1s: "1"
   mult_tas: "1"
   mult_t5s: "1"
+  # Intervalos de lectura (estado / energías / parámetros)
+  intervalo_rapido: 8s
+  intervalo_medio: 20s
+  intervalo_lento: 30s
 
 # =====================================================================
 # BUS RS-485
@@ -47,19 +51,19 @@ modbus_controller:
   - id: midea
     modbus_id: bus_rtu
     address: ${slave_id}
-    update_interval: 8s
+    update_interval: ${intervalo_rapido}
     setup_priority: -10
-  # Registros lentos (energías, configuración…): se leen con menos frecuencia
-  # para no saturar el bus.
+  # Energías y parámetros de configuración: intervalos escalonados para
+  # repartir la carga del bus. Todo se refresca como máximo cada 30 s.
   - id: midea_medio
     modbus_id: bus_rtu
     address: ${slave_id}
-    update_interval: 120s
+    update_interval: ${intervalo_medio}
     setup_priority: -10
   - id: midea_lento
     modbus_id: bus_rtu
     address: ${slave_id}
-    update_interval: 240s
+    update_interval: ${intervalo_lento}
     setup_priority: -10
 
 # =====================================================================
@@ -1735,7 +1739,7 @@ text_sensor:
       if (!id(lim_t1s_calor_sup_raw).has_state()) return {"desconocido"};
       int v = (int)id(lim_t1s_calor_sup_raw).state;
       return {str_sprintf("Z1: %d °C | Z2: %d °C", v & 0xFF, (v >> 8) & 0xFF)};
-    update_interval: 60s
+    update_interval: 30s
 
   - platform: template
     name: "Límite inferior T1s calefacción"
@@ -1743,7 +1747,7 @@ text_sensor:
       if (!id(lim_t1s_calor_inf_raw).has_state()) return {"desconocido"};
       int v = (int)id(lim_t1s_calor_inf_raw).state;
       return {str_sprintf("Z1: %d °C | Z2: %d °C", v & 0xFF, (v >> 8) & 0xFF)};
-    update_interval: 60s
+    update_interval: 30s
 
   - platform: template
     name: "Límite superior T1s refrigeración"
@@ -1751,7 +1755,7 @@ text_sensor:
       if (!id(lim_t1s_frio_sup_raw).has_state()) return {"desconocido"};
       int v = (int)id(lim_t1s_frio_sup_raw).state;
       return {str_sprintf("Z1: %d °C | Z2: %d °C", v & 0xFF, (v >> 8) & 0xFF)};
-    update_interval: 60s
+    update_interval: 30s
 
   - platform: template
     name: "Límite inferior T1s refrigeración"
@@ -1759,7 +1763,7 @@ text_sensor:
       if (!id(lim_t1s_frio_inf_raw).has_state()) return {"desconocido"};
       int v = (int)id(lim_t1s_frio_inf_raw).state;
       return {str_sprintf("Z1: %d °C | Z2: %d °C", v & 0xFF, (v >> 8) & 0xFF)};
-    update_interval: 60s
+    update_interval: 30s
 
   - platform: template
     name: "Tipo de emisión Zona 1"
@@ -1777,7 +1781,7 @@ text_sensor:
       unsigned h_z1 = v & 0x0F;
       unsigned c_z1 = (v >> 8) & 0x0F;
       return {str_sprintf("Calor: %s | Frío: %s", nombre(h_z1).c_str(), nombre(c_z1).c_str())};
-    update_interval: 60s
+    update_interval: 30s
 
 # =====================================================================
 # BINARY SENSORS
@@ -1871,7 +1875,7 @@ binary_sensor:
 
   - platform: modbus_controller
     modbus_controller_id: midea
-    name: "Compresor en marcha"
+    name: "Salida RUN"
     address: 129
     register_type: holding
     bitmask: 0x2000

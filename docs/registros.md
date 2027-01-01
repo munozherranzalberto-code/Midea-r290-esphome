@@ -1,6 +1,6 @@
 # Mapa de registros Modbus
 
-Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (base 0) según la tabla Midea 0052003044313 **V-H** del mando cableado 120L ([PDF](120L-modbus-mapping-0052003044313-V-H.pdf)).
+Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (base 0) según la tabla Midea 0052003044313 **V-H** del mando cableado 120L, revisión para la Nature Plus (la V-G corresponde a la Nature) ([PDF](120L-modbus-mapping-0052003044313-V-H.pdf)).
 
 | Reg | Tipo | Nombre | Formato | Unidad | Escritura |
 |---:|---|---|---|---|---|
@@ -67,7 +67,7 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 129 | binary_sensor | SV3 | mask 0x0200 |  |  |
 | 129 | binary_sensor | Resistencia cárter | mask 0x0400 |  |  |
 | 129 | binary_sensor | Alarma | mask 0x1000 |  |  |
-| 129 | binary_sensor | Compresor en marcha | mask 0x2000 |  |  |
+| 129 | binary_sensor | Salida RUN | mask 0x2000 |  |  |
 | 129 | binary_sensor | Fuente auxiliar AHS | mask 0x4000 |  |  |
 | 129 | binary_sensor | Salida desescarche | mask 0x8000 |  |  |
 | 130 | sensor | Versión software módulo hidráulico | U_WORD |  |  |

@@ -835,8 +835,8 @@ views:
         name: Desescarche
       - entity: binary_sensor.aerotermia_antihielo
         name: Antihielo
-      - entity: binary_sensor.aerotermia_compresor_en_marcha
-        name: Compresor en marcha
+      - entity: binary_sensor.aerotermia_salida_run
+        name: Salida RUN
       - entity: binary_sensor.aerotermia_desinfeccion_en_curso
         name: Desinfección legionela
       - entity: binary_sensor.aerotermia_operacion_acs
