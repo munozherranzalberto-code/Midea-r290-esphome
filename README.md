@@ -8,13 +8,14 @@ Integración local de la aerotermia **Midea R290** (Nature Plus / M-Thermal R290
 
 | Carpeta | Contenido |
 |---|---|
-| `esphome/midea-r290.yaml` | Paquete ESPHome reutilizable: ~175 registros (temperaturas, energía, COP, presiones, alarmas, consignas, modos…) |
+| `esphome/midea-r290.yaml` | Paquete ESPHome reutilizable: ~200 registros (temperaturas, caudal, energía, COP, presiones, alarmas, consignas, modos…) |
 | `esphome/aerotermia-ejemplo.yaml` | Dispositivo de ejemplo (Seeed XIAO ESP32-C6) |
 | `homeassistant/packages/aerotermia_midea.yaml` | Códigos de error traducidos a texto y helpers para el blueprint |
 | `homeassistant/blueprints/automation/` | Blueprint: cortar la bomba de radiadores si el depósito de inercia está frío |
 | `homeassistant/dashboards/aerotermia.yaml` | Panel completo de 6 vistas |
 | `docs/registros.md` | Mapa de registros Modbus |
 | `docs/120L-modbus-mapping-0052003044313-V-H.pdf` | Tabla Modbus oficial de Midea (mando cableado 120L, rev. V-H) |
+| `CHANGELOG.md` | Historial de versiones |
 
 Probado en una **Midea R290 Nature Plus 14 kW monofásica** con módulo hidráulico monozona y depósito de inercia.
 
@@ -63,7 +64,7 @@ Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu u
 1. Copia `esphome/aerotermia-ejemplo.yaml` a tu carpeta de ESPHome.
 2. Crea los secretos indicados en `esphome/secrets.example.yaml`.
 3. Ajusta los pines en `substitutions` si no usas la XIAO ESP32-C6.
-4. El bloque `packages` ya apunta a este repositorio. Si prefieres no depender de GitHub, usa la opción B (copia local).
+4. El bloque `packages` ya apunta a este repositorio. Para que no cambie sin avisar, fija una versión con `ref: v2.0.0` en lugar de `ref: main`. Si prefieres no depender de GitHub, usa la opción B (copia local).
 5. Compila, flashea y adopta el dispositivo en Home Assistant.
 
 Deja el nombre `aerotermia`: así las entidades quedan como `sensor.aerotermia_*` y el panel y el paquete funcionan sin tocar nada.
@@ -105,16 +106,24 @@ Si tienes una bomba de circulación propia (por ejemplo, un relé que mueve el a
 
 Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · Configuración avanzada.
 
+## Solución de problemas
+
+- **Un grupo entero de sensores sale *unknown*.** El paquete pide los registros seguidos en una sola petición. Si tu unidad no tiene alguno, responde con *exception 2* y se pierde toda la petición. En los logs del ESP32 verás `Modbus error function code: 0x3 register NNN exception: 2`: el registro NNN es el inicio de la petición que falla. Los registros 273-290 ya van en peticiones separadas; si alguno falla en tu unidad, bórralo del paquete.
+- **Errores de CRC o *timeouts*.** Invierte A/B, revisa la masa común o, con un MAX485, configura `flow_control_pin`.
+- **No responde nada.** Comprueba que el mando cableado está conectado y la dirección *HMI Address for BMS*.
+- **Temperaturas ×10 o /10.** Revisa la escala de temperaturas (registro 189).
+
 ## Avisos
 
 - **Escribir registros cambia la configuración real de la unidad.** Los `number`, `select` y `switch` escriben en la bomba de calor. Úsalos con cabeza.
 - Las direcciones siguen la tabla **V-H** del mando 120L. Si tu unidad usa otra revisión, compara antes los registros.
-- Sin kit solar térmico, Tsolar (reg 146) devuelve basura; por eso no se incluye.
+- Sin kit solar térmico, Tsolar (reg 141) devuelve basura; por eso no se incluye.
+- La tabla es genérica: no todos los registros existen en todos los modelos (segundo circuito, zona 2, solar…).
 - Proyecto no oficial, sin relación con Midea. Úsalo bajo tu responsabilidad.
 
 ## Contribuir
 
-Si tienes otro modelo o potencia (4-16 kW, trifásica, bizona…), abre un *issue* o un *pull request* con las lecturas que te difieran, sobre todo de los registros marcados como *verificar*.
+Si tienes otro modelo o potencia (4-16 kW, trifásica, bizona…), abre un *issue* o un *pull request* con las lecturas que te difieran y los registros que tu unidad no admita (*exception 2* en los logs).
 
 ## Licencia
 
@@ -126,7 +135,7 @@ MIT. Ver [LICENSE](LICENSE).
 
 Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-Thermal R290) using **ESPHome over Modbus RTU** (RS-485, 9600 8N1, slave 1, terminals H1/H2).
 
-- `esphome/midea-r290.yaml`: reusable ESPHome package with ~175 registers. Include it through `packages:` (remote GitHub package or local copy) and set `tx_pin` / `rx_pin`.
+- `esphome/midea-r290.yaml`: reusable ESPHome package with ~200 registers. Include it through `packages:` (remote GitHub package, pin `ref: v2.0.0`, or local copy) and set `tx_pin` / `rx_pin`. Polling: 8 s / 20 s / 30 s.
 - `homeassistant/packages/`: error codes decoded to text, plus the helpers used by the blueprint.
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
 - `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).

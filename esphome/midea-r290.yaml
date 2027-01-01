@@ -1646,6 +1646,7 @@ sensor:
     name: "Curva frío Z2 · T1SetC2"
     address: 281
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1654,6 +1655,7 @@ sensor:
     name: "Curva frío Z2 · T4C1"
     address: 282
     register_type: holding
+    reuse_previous_range: false
     value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1662,6 +1664,7 @@ sensor:
     name: "Curva frío Z2 · T4C2"
     address: 283
     register_type: holding
+    reuse_previous_range: false
     value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1679,6 +1682,7 @@ sensor:
     name: "Curva calor Z2 · T1SetH2"
     address: 285
     register_type: holding
+    reuse_previous_range: false
     value_type: U_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1687,6 +1691,7 @@ sensor:
     name: "Curva calor Z2 · T4H1"
     address: 286
     register_type: holding
+    reuse_previous_range: false
     value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
@@ -1695,6 +1700,7 @@ sensor:
     name: "Curva calor Z2 · T4H2"
     address: 287
     register_type: holding
+    reuse_previous_range: false
     value_type: S_WORD
     unit_of_measurement: "°C"
     entity_category: diagnostic
