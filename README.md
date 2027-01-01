@@ -32,7 +32,7 @@ Con una Nature (no Plus), compara antes los registros con la tabla V-G. Las prim
 
 - Bombas, válvulas y resistencias: reg **129** en V-H (se leían del 128).
 - Parámetros 261-271 y precios de gas/electricidad: desplazados un registro.
-- Registros 130-146 y 273-290: identificados en V-H.
+- Registros 130-146 y 273-288: identificados en V-H.
 
 Requisitos:
 
@@ -64,7 +64,7 @@ Bus: **9600 baudios, 8N1, esclavo 1**. Comprueba los bornes en el manual de tu u
 1. Copia `esphome/aerotermia-ejemplo.yaml` a tu carpeta de ESPHome.
 2. Crea los secretos indicados en `esphome/secrets.example.yaml`.
 3. Ajusta los pines en `substitutions` si no usas la XIAO ESP32-C6.
-4. El bloque `packages` ya apunta a este repositorio. Para que no cambie sin avisar, fija una versión con `ref: v2.0.0` en lugar de `ref: main`. Si prefieres no depender de GitHub, usa la opción B (copia local).
+4. El bloque `packages` ya apunta a este repositorio. Para que no cambie sin avisar, fija una versión con `ref: v2.0.1` en lugar de `ref: main`. Si prefieres no depender de GitHub, usa la opción B (copia local).
 5. Compila, flashea y adopta el dispositivo en Home Assistant.
 
 Deja el nombre `aerotermia`: así las entidades quedan como `sensor.aerotermia_*` y el panel y el paquete funcionan sin tocar nada.
@@ -108,7 +108,7 @@ Vistas: Resumen · Circuitos · Rendimiento · Frigorífico · Diagnóstico · C
 
 ## Solución de problemas
 
-- **Un grupo entero de sensores sale *unknown*.** El paquete pide los registros seguidos en una sola petición. Si tu unidad no tiene alguno, responde con *exception 2* y se pierde toda la petición. En los logs del ESP32 verás `Modbus error function code: 0x3 register NNN exception: 2`: el registro NNN es el inicio de la petición que falla. Los registros 273-290 ya van en peticiones separadas; si alguno falla en tu unidad, bórralo del paquete.
+- **Un grupo entero de sensores sale *unknown*.** El paquete pide los registros seguidos en una sola petición. Si tu unidad no tiene alguno, responde con *exception 2* y se pierde toda la petición. En los logs del ESP32 verás `Modbus error function code: 0x3 register NNN exception: 2`: el registro NNN es el inicio de la petición que falla. Los registros 273-288 ya van en peticiones separadas; si alguno falla en tu unidad, bórralo del paquete. En la Nature Plus 14 kW no existen el 289 ni el 290, por eso no se incluyen.
 - **Errores de CRC o *timeouts*.** Invierte A/B, revisa la masa común o, con un MAX485, configura `flow_control_pin`.
 - **No responde nada.** Comprueba que el mando cableado está conectado y la dirección *HMI Address for BMS*.
 - **Temperaturas ×10 o /10.** Revisa la escala de temperaturas (registro 189).
@@ -143,7 +143,7 @@ MIT. Ver [LICENSE](LICENSE).
 
 Local Home Assistant integration for **Midea R290** heat pumps (Nature Plus / M-Thermal R290) using **ESPHome over Modbus RTU** (RS-485, 9600 8N1, slave 1, terminals H1/H2).
 
-- `esphome/midea-r290.yaml`: reusable ESPHome package with ~200 registers. Include it through `packages:` (remote GitHub package, pin `ref: v2.0.0`, or local copy) and set `tx_pin` / `rx_pin`. Polling: 8 s / 20 s / 30 s.
+- `esphome/midea-r290.yaml`: reusable ESPHome package with ~200 registers. Include it through `packages:` (remote GitHub package, pin `ref: v2.0.1`, or local copy) and set `tx_pin` / `rx_pin`. Polling: 8 s / 20 s / 30 s.
 - `homeassistant/packages/`: error codes decoded to text, plus the helpers used by the blueprint.
 - `homeassistant/blueprints/`: stops a circulation pump when the buffer tank top temperature (Tbt1) drops below a configurable threshold, with hysteresis.
 - `homeassistant/dashboards/`: full 6-view dashboard (requires mini-graph-card).

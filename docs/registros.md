@@ -205,5 +205,3 @@ Generado a partir de `esphome/midea-r290.yaml`. Dirección = registro holding (b
 | 286 | sensor | Curva calor Z2 · T4H1 | S_WORD | °C |  |
 | 287 | sensor | Curva calor Z2 · T4H2 | S_WORD | °C |  |
 | 288 | sensor | Ajuste Ta (Ta_adj) | S_WORD | °C |  |
-| 289 | binary_sensor | Función TBH habilitada (TBHEnFunc) | mask 0x0001 |  |  |
-| 290 | sensor | Límite compresor tarifa cara | U_WORD | kW |  |

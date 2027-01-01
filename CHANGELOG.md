@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0.1 · 2027-01-01
+
+### Corregido
+
+- Se quitan los registros **289** (TBHEnFunc) y **290** (límite del compresor en tarifa cara): la Nature Plus 14 kW responde *exception 2*, no existen.
+
+### Comprobado en una unidad real
+
+- Los registros 273-288 y el tramo 255-272 se leen correctamente.
+- Los precios de gas (0,85) y electricidad (0,20) coinciden con los valores de fábrica, lo que confirma las direcciones 275/276 de la tabla V-H.
+- Pump_i PWM (reg 192) da lecturas reales (17-31 %).
+
 ## v2.0.0 · 2027-01-01
 
 Mapa de registros revisado contra la tabla oficial **0052003044313 V-H** (mando cableado 120L, Midea R290 Nature Plus) y comprobado con lecturas reales de una Nature Plus 14 kW.

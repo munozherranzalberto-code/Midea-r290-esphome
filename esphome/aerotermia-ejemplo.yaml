@@ -45,7 +45,7 @@ packages:
   # Opción A · directamente desde GitHub (se actualiza solo):
   midea:
     url: https://github.com/munozherranzalberto-code/Midea-r290-esphome
-    ref: v2.0.0                # o main para ir siempre a lo último
+    ref: v2.0.1                # o main para ir siempre a lo último
     files:
       - esphome/midea-r290.yaml
     refresh: 1d
